@@ -140,7 +140,7 @@ select(L[0]);
 (() => {
   const sel = $("pubProd"), msg = $("pubMsg"), slugEl = $("pubSlug"), list = $("pubList");
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const def = () => { const d = JSON.parse(JSON.stringify(cur)); delete d.id; delete d.v; d.customFonts = []; return d; };
+  const def = () => { const d = JSON.parse(JSON.stringify(cur)); delete d.id; delete d.v; d.fontFiles = (cur.customFonts || []).map((n) => ({ name: n, url: "" })); d.customFonts = []; return d; };
   sel.onchange = () => { slugEl.textContent = sel.value || "—"; };
   import("/js/wix/catalog.js").then(m => m.searchCatalog({ limit: 100 })).then(r => {
     const ps = (r && (r.products || r.items)) || [];
@@ -150,7 +150,7 @@ select(L[0]);
     if (!cur) return;
     if (!sel.value) { msg.textContent = "اختر المنتج أولًا."; return; }
     const d = def(), txt = JSON.stringify(d);
-    const warn = (cur.customFonts || []).length ? " تنبيه: الخطوط المرفوعة يدويًا لا تُنشر بعد، وسيستخدم العميل الخطوط المتاحة." : "";
+    const warn = (cur.customFonts || []).length ? " تنبيه: الخط المرفوع محفوظ على جهازك فقط. لنشره: ارفع ملف الخط إلى مكتبة الوسائط في لوحة Wix، ثم ضع رابطه في fontFiles داخل التعريف قبل لصقه." : "";
     try { await navigator.clipboard.writeText(txt); msg.textContent = "نُسخ التعريف (" + txt.length + " حرفًا)." + warn; }
     catch (e) { prompt("انسخ التعريف:", txt); msg.textContent = warn.trim(); }
   };

@@ -56,7 +56,7 @@ const OCC = {
 };
 const FIELDS = [
   ["basmala", "إضافة البسملة", "chk"], ["hosts", "الداعون"], ["intro", "عبارة الدعوة", "w"], ["name1", "الاسم"], ["name2", "الاسم الثاني"],
-  ["sub", "سطر إضافي", "w"], ["date", "التاريخ", "date"], ["time", "الوقت", "time"], ["venue", "المكان", "w"], ["note", "ملاحظة (اختياري)", "w"],
+  ["sub", "سطر إضافي", "w"], ["date", "التاريخ", "date"], ["hijri", "إضافة التاريخ الهجري", "chk"], ["time", "الوقت", "time"], ["venue", "المكان", "w"], ["note", "ملاحظة (اختياري)", "w"],
   ["rsvp", "للتأكيد والاستفسار (اختياري)"], ["closing", "العبارة الختامية"], ["thanks", "عبارة الشكر (للملصقات وستوري الشكر)"],
   ["hashtag", "هاشتاق الحفل (اختياري)"], ["prefix", "ما يسبق اسم المدعو"],
 ];
@@ -174,6 +174,10 @@ function dateText(d) {
   if (!d.date) return ""; const dt = new Date(d.date + "T12:00:00"); if (isNaN(dt)) return "";
   try { return new Intl.DateTimeFormat("ar-u-nu-arab-ca-gregory", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(dt); } catch (e) { return ar(d.date); }
 }
+function hijriText(d) {
+  if (!d.date) return ""; const dt = new Date(d.date + "T12:00:00"); if (isNaN(dt)) return "";
+  try { return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric" }).format(dt); } catch (e) { return ""; }
+}
 function timeText(d) {
   if (!d.time) return ""; const [h, m] = d.time.split(":").map(Number); if (isNaN(h)) return "";
   return "الساعة " + ar(((h + 11) % 12) + 1) + (m ? ":" + ar(String(m).padStart(2, "0")) : "") + " " + (h < 12 ? "صباحًا" : "مساءً");
@@ -203,7 +207,7 @@ function invite(c, W, H, { slot = false } = {}) {
       else one(d.name1, tf, 700, 168, th.name2, 10);
     } else if (key === "sub") many(d.sub, bf, 500, 36, th.ink, 18);
     else if (key === "div") add(70, (y, k) => divider(c, W / 2, y + 35 * k * u, 420 * u, th));
-    else if (key === "date") one(dateText(d), bf, 700, 38, th.ink, 8);
+    else if (key === "date") { one(dateText(d), bf, 700, 38, th.ink, 8); if (d.hijri) one(hijriText(d), bf, 500, 32, th.ink, 8, .8); }
     else if (key === "time") one(timeText(d), bf, 500, 34, th.ink, 8);
     else if (key === "venue") many(d.venue, bf, 500, 34, th.ink, 18);
     else if (key === "note") many(d.note, bf, 400, 28, th.ink, 10, .75);
@@ -349,7 +353,7 @@ function ui() {
   $("occs").innerHTML = Object.entries(OCC).map(([k, v]) => `<button type="button" class="occ" data-occ="${k}" aria-pressed="${k === st.occ}"><b>${v.name}</b><span>${v.hint}</span></button>`).join("");
   $("themes").innerHTML = o.themes.map((k) => `<button type="button" class="theme" data-theme="${k}" aria-pressed="${k === st.theme}"><canvas width="184" height="328" data-th="${k}"></canvas><span>${THEMES[k].name}</span></button>`).join("");
   $("font").innerHTML = `<option value="">تلقائي حسب الطابع</option>` + FONTS.map(([f, n]) => `<option value="${f}"${st.font === f ? " selected" : ""}>${n}</option>`).join("");
-  const used = new Set(o.order.concat(["thanks", "hashtag", "prefix"]));
+  const used = new Set(o.order.concat(["thanks", "hashtag", "prefix", "hijri"]));
   if (o.couple) used.add("name2");
   $("fields").innerHTML = FIELDS.filter(([k]) => used.has(k) || (k === "name1")).map(([k, label, kind]) => {
     const lb = (o.labels && o.labels[k]) || label;
@@ -423,7 +427,8 @@ $("gsample").onclick = () => {
 };
 
 /* ---------- تجهيز المجموعة ---------- */
-let busy = false, urls = [];
+let busy = false, urls = [], shareable = [];
+$("files").addEventListener("click", async (e) => { const b = e.target.closest("[data-share]"); if (!b) return; try { await navigator.share({ files: [shareable[+b.dataset.share]], title: "نمق" }); } catch (err) { /* أُلغيت المشاركة */ } });
 $("build").onclick = async () => {
   if (busy) return; busy = true; $("build").disabled = true;
   const out = $("out"), msg = $("outMsg"), bar = $("prog"), fill = bar.firstElementChild, list = $("files");
@@ -508,14 +513,17 @@ $("build").onclick = async () => {
     const zu = URL.createObjectURL(zip); urls.push(zu);
     fill.style.width = "100%";
     msg.textContent = `جاهزة: ${files.length} ملفات (${(zip.size / 1048576).toFixed(1)} م.ب). إذا لم يبدأ التنزيل، اضغط «تنزيل الكل» أو نزّل كل ملف وحده.`;
-    const li = (name, url, size, dl) => `<li><span>${name}<small class="note"> · ${size}</small></span><a href="${url}" download="${dl}">تنزيل</a></li>`;
+    shareable = [];
+    const li = (name, url, size, dl, sh) => `<li><span>${name}<small class="note"> · ${size}</small></span><span class="acts">${sh != null ? `<button type="button" class="lnk" data-share="${sh}">مشاركة</button>` : ""}<a href="${url}" download="${dl}">تنزيل</a></span></li>`;
     const kb = (b) => (b.size > 1048576 ? (b.size / 1048576).toFixed(1) + " م.ب" : Math.max(1, Math.round(b.size / 1024)) + " ك.ب");
     const groups = new Map();
     for (const f of files) { const folder = f.name.includes("/") ? f.name.split("/")[0] : null; if (folder) { if (!groups.has(folder)) groups.set(folder, []); groups.get(folder).push(f); } }
     let html = `<li><b>تنزيل الكل (ZIP)</b><a href="${zu}" download="${zname}">تنزيل</a></li>`;
     for (const f of files) {
       if (f.name.includes("/") || f.name === "اقرأني.txt") continue;
-      const blob = f.data instanceof Blob ? f.data : new Blob([f.data]); const u = URL.createObjectURL(blob); urls.push(u); html += li(f.name, u, kb(blob), "namq-" + st.occ + "-" + f.id + "." + f.name.split(".").pop());
+      const blob = f.data instanceof Blob ? f.data : new Blob([f.data]); const u = URL.createObjectURL(blob); urls.push(u); const dl = "namq-" + st.occ + "-" + f.id + "." + f.name.split(".").pop(); let sh = null;
+      if (/^image\//.test(blob.type) && navigator.canShare) { try { const fl = new File([blob], dl, { type: blob.type }); if (navigator.canShare({ files: [fl] })) { shareable.push(fl); sh = shareable.length - 1; } } catch (e) { /* بلا مشاركة */ } }
+      html += li(f.name, u, kb(blob), dl, sh);
     }
     for (const [folder, fs] of groups) html += `<li><span>${folder}<small class="note"> · ${fs.length} صورة — داخل ملف ZIP</small></span></li>`;
     list.innerHTML = html;

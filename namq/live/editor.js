@@ -39,6 +39,7 @@ async function loadRemote(){if(TPLID||!SLUG||CUSTOM)return;try{const{wixRequest}
   const it=(r.dataItems||[])[0];if(!it)return;const d=it.data||{},t=JSON.parse(d.definition||"{}");if(!t.elements)return;
   CUSTOM=t;CUSTOM.id="cms-"+it.id+"@"+(d._updatedDate&&d._updatedDate.$date||d._updatedDate||"");W=t.w||1080;H=t.h||1920;
   if(t.fonts&&t.fonts.length){FONTS.length=0;FONTS.push(...t.fonts)}
+  for(const ff of t.fontFiles||[]){try{if(!ff||!/^https:\/\//.test(ff.url||""))continue;const f=new FontFace(ff.name,`url("${ff.url}")`);await f.load();document.fonts.add(f);if(!FONTS.includes(ff.name))FONTS.push(ff.name)}catch(e){/* خط غير متاح: يُستخدم البديل */}}
   const src=wixMedia(t.kind==="video"?d.backgroundVideo:d.background)||t.bgUrl||"";
   if(src){if(t.kind==="video"){vid.crossOrigin="anonymous";vid.src=src;await new Promise(r=>{vid.onloadeddata=r;vid.onerror=r;setTimeout(r,6000)})}
     else{bgImg=new Image();bgImg.crossOrigin="anonymous";await new Promise(r=>{bgImg.onload=r;bgImg.onerror=()=>{bgImg=null;r()};bgImg.src=src})}}
@@ -160,7 +161,7 @@ function build(){const F=$("fields");F.innerHTML="";
     d.innerHTML=h;F.appendChild(d);const ta=d.querySelector("textarea");if(ta)ta.value=e.text}
   const pb=$("prod");if(pb&&S.pname){pb.hidden=false}
   $("xMp4").hidden=mode!=="video";$("play").hidden=mode!=="video";$("addText").hidden=false;
-  $("expNote").textContent="التنزيل مجاني مؤقتًا في النسخة التجريبية. "+(mode==="video"?"صورة PNG وملف PDF من اللقطة الأساسية للتصميم، وفيديو MP4 قريبًا.":"المقاس النهائي \u2066"+W+"×"+H+"\u2069 بكسل: PNG للجوال والسوشيال، وPDF للمشاركة والطباعة المنزلية.");
+  $("expNote").textContent="التنزيل مجاني مؤقتًا في النسخة التجريبية. "+(mode==="video"?"فيديو MP4 بمدة القالب كاملة يُسجَّل في متصفحك (يستغرق نفس مدة الفيديو)، وصورة PNG وملف PDF من اللقطة الأساسية.":"المقاس النهائي \u2066"+W+"×"+H+"\u2069 بكسل: PNG للجوال والسوشيال، وPDF للمشاركة والطباعة المنزلية.");
 }
 function select(id,keep){sel=id;if(!keep)S.fmtOpen=S.fmtOpen===id?id:null;document.querySelectorAll("[data-card]").forEach(c=>c.classList.toggle("sel",c.dataset.card===id));paint()}
 $("fields").addEventListener("input",ev=>{const t=ev.target,id=t.dataset.id;if(!id)return;const e=el(id),a=t.dataset.act;
@@ -227,7 +228,9 @@ function pdfFromJpeg(jpg,wpx,hpx){const enc=new TextEncoder(),parts=[],offs=[];l
   str(`trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n${xr}\n%%EOF\n`);return new Blob(parts,{type:"application/pdf"})}
 async function exportPNG(){const c=await renderFull({exp:true,t:mode==="video"?tpl().refT:null});return toBlob(c,"image/png")}
 async function exportPDF(){const c=await renderFull({exp:true,t:mode==="video"?tpl().refT:null});const j=await toBlob(c,"image/jpeg",.95);return pdfFromJpeg(new Uint8Array(await j.arrayBuffer()),W,H)}
+let lastFile=null;
 async function deliver(blob,name){const msg=$("resMsg"),img=$("resImg");$("res").classList.add("on");
+  try{const f=new File([blob],name,{type:blob.type});lastFile=navigator.canShare&&navigator.canShare({files:[f]})?f:null}catch(e){lastFile=null}$("xShare").hidden=!lastFile;
   if(blob.type==="image/png"){img.src=URL.createObjectURL(blob);img.hidden=false}else img.hidden=true;
   const kb=Math.round(blob.size/1024);
   try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
@@ -237,6 +240,24 @@ async function doExport(kind){const v=validate(),msg=$("resMsg");if(v){$("res").
   msg.textContent="جارٍ التجهيز…";$("res").classList.add("on");
   try{const b=kind==="png"?await exportPNG():await exportPDF();const d=new Date(),z=n=>String(n).padStart(2,"0");await deliver(b,`namq-${W}x${H}-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.${kind}`)}catch(e){msg.textContent="فشل التصدير: "+e.message+" — أعد المحاولة."}paint()}
 $("xPng").onclick=()=>doExport("png");$("xPdf").onclick=()=>doExport("pdf");
+$("xShare").onclick=async()=>{if(!lastFile)return;try{await navigator.share({files:[lastFile],title:"نمق"})}catch(e){if(e&&e.name!=="AbortError")$("resMsg").textContent="تعذّرت المشاركة من هذا المتصفح. نزّل الملف وأرسله يدويًا."}};
+/* فيديو MP4: يُسجَّل داخل المتصفح من نفس محرّك الرسم بمدة القالب كاملة */
+async function exportVideo(onp){const types=["video/mp4;codecs=avc1.42E01E","video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"];
+  const type=window.MediaRecorder&&types.find(t=>MediaRecorder.isTypeSupported(t));if(!type)throw new Error("NOREC");
+  playing=false;vid.pause();$("play").textContent="تشغيل";await seek(0);
+  const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");drawScene(x,{exp:true,t:0});
+  const rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:8e6}),chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  const stopped=new Promise(r=>rec.onstop=r),dur=Math.min(30,vid.duration||tpl().duration||8);
+  rec.start(250);vid.currentTime=0;await vid.play();let last=0;
+  await new Promise(res=>{const f=()=>{const t=vid.currentTime;if(t+.3<last||t>=dur-.04||vid.ended){res();return}last=t;drawScene(x,{exp:true,t});onp&&onp(t/dur);requestAnimationFrame(f)};requestAnimationFrame(f)});
+  drawScene(x,{exp:true,t:dur});await new Promise(r=>setTimeout(r,120));rec.stop();vid.pause();await stopped;
+  return new Blob(chunks,{type:type.split(";")[0]})}
+$("xMp4").onclick=async()=>{const v=validate(),msg=$("resMsg");$("res").classList.add("on");$("resImg").hidden=true;if(v){msg.textContent=v;return}
+  $("xMp4").disabled=true;msg.textContent="جارٍ تسجيل الفيديو…";
+  try{const b=await exportVideo(p=>{msg.textContent="جارٍ تسجيل الفيديو… "+Math.round(p*100)+"٪"});const ext=b.type==="video/mp4"?"mp4":"webm",d=new Date(),z=n=>String(n).padStart(2,"0");
+    await deliver(b,`namq-${W}x${H}-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.${ext}`);if(ext==="webm")msg.textContent+=" هذا المتصفح يسجّل بصيغة WebM؛ للحصول على MP4 استخدم سفاري أو كروم حديث."}
+  catch(e){msg.textContent=e.message==="NOREC"?"هذا المتصفح لا يدعم تسجيل الفيديو. جرّب سفاري أو كروم على الجوال أو الكمبيوتر.":"فشل تسجيل الفيديو: "+e.message+" — أعد المحاولة."}
+  $("xMp4").disabled=false;paint()};
 
 /* ---------- التشغيل والوضع ---------- */
 $("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"إيقاف":"تشغيل";if(playing){vid.currentTime=0;vid.play().catch(()=>{});loop()}else{vid.pause();seek(tpl().refT).then(paint)}};

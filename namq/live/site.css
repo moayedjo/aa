@@ -103,6 +103,7 @@ h2{font-size:18px;margin:0}
 .subbanner{display:block;text-decoration:none;margin-top:14px;border-radius:18px;padding:18px;background:var(--ink);color:#fff}
 .subbanner b{display:block;font-size:18px}
 .subbanner span{font-size:14px;opacity:.82}
+.footlinks{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:6px 0 0;font-size:13px}.footlinks a{color:var(--mute)}
 .foot{text-align:center;font-size:12px;color:var(--mute);margin:18px 0 0}
 .alert{background:#FFF4F4;border:1px solid #F1C4C4;color:#8a1f1f;border-radius:10px;padding:10px;font-size:14px}
 
