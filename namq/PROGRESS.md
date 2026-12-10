@@ -237,3 +237,8 @@
 - Party kit page shows the price $49 for the full kit + note that payments are off and downloads are free for now.
 - Tests updated to the real catalog (no demos): ui-check 26/26, verify-kit 24/24, verify-extras 9/9, verify-cms 9/9 (live + local).
 - Nano Banana prompts (no text): assets/brief/برومبتات-نانو-بنانا.md
+## 2026-12-10 — إصلاحات من فحص الموقع الحي (منشورة، ومطابقة بالـ checksum)
+- `catalog-page.js`: صور بطاقات القوالب تُطلب بنسبة 9:16 بدل 800×800 (كانت مقصوصة)، وبانر الرئيسية يفتح دعوة الزفاف بدل القالب التجريبي.
+- `site.css`: رابط الرجوع «نمق» يظهر على سطح المكتب في صفحات المساعدة/الاشتراك/السياسات/تنسيق الحفلات.
+- متجر Wix (بيانات، ليست في git): أُنشئت سجلات مخزون «متوفر» للقوالب الخمسة الحقيقية؛ كانت OUT_OF_STOCK لعدم وجود سجل.
+- مفتوح: كل المنتجات PHYSICAL وهي رقمية؛ التنزيل غير مقفل؛ صور العرض 270×480 بلا نص.

@@ -100,10 +100,12 @@ function paintThumbs() {
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 40px "Aref Ruqaa"', "نمق"), document.fonts.load('400 40px "Aref Ruqaa"', "نمق"), document.fonts.load('14px "Tajawal"', "نمق")]).then(() => { $$("canvas[data-t]").forEach((c) => delete c.dataset.done); draw(); }).catch(() => {});
 }
 
+/* صورة البطاقة بنسبة 9:16 مثل القالب (المتجر يعيدها مربعة فيُقص التصميم) */
+const tileImg = (u) => String(u).replace(/\/v1\/fill\/w_\d+,h_\d+/, "/v1/fill/w_540,h_960");
 function tile(p) {
   const i = info(p), on = favs().includes(p.id), st = styleOf(p);
   thumbStyle[st.key || "_"] = st;
-  const pic = p.imageUrl ? `<img loading="lazy" src="${esc(p.imageUrl)}" alt="">` : `<canvas data-t="${esc(i.title)}" data-v="${i.video ? 1 : 0}" data-s="${esc(st.key || "_")}" role="img" aria-label="${t("preview")} ${esc(i.title)}"></canvas>`;
+  const pic = p.imageUrl ? `<img loading="lazy" src="${esc(tileImg(p.imageUrl))}" alt="">` : `<canvas data-t="${esc(i.title)}" data-v="${i.video ? 1 : 0}" data-s="${esc(st.key || "_")}" role="img" aria-label="${t("preview")} ${esc(i.title)}"></canvas>`;
   return `<article class="tile">
     <div class="media"><a class="pic" href="${i.href}" tabindex="-1" aria-hidden="true">${pic}${i.video ? `<span class="badge mov">▶ ${t("video")}</span>` : ""}</a>
     <span class="price">${esc(i.price)}</span>
@@ -218,7 +220,7 @@ async function load() {
       state.all = state.all.concat(extra);
     }
     if (!catSlug && !search) { state.cached = false; const co = {}; for (const [pid, c] of Object.entries(state.catOf)) co[pid] = c.id; store.set(CK, { t: Date.now(), cats: state.cats, all: state.all, byCat: state.byCat, catOf: co }); }
-    const eng = state.all.find((p) => String(p.name).includes("خطوبة"));
+    const eng = state.all.find((p) => String(p.name).includes("زفاف")) || state.all[0];
     if (eng) $("hero").href = info(eng).href;
   } catch (e) { state.error = true; }
   render();
