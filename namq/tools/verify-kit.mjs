@@ -73,11 +73,12 @@ try {
   await pg.screenshot({ path: path.join(OUT, "kit-" + mode + "-en.png") });
   // المحرّر بالإنجليزية + مقاسات أخرى
   const ep = await ctx.newPage(); watch(ep, "editor");
-  await ep.goto(base + "/editor.html?mode=static&p=" + encodeURIComponent("عرض-خاص-ستوري-1080-1920-تجريبي"), { waitUntil: "load" });
+  await ep.goto(base + "/editor.html?mode=static&p=" + encodeURIComponent("دعوة-زفاف-قوس-الورد-ستوري-1080-1920"), { waitUntil: "load" });
   await ep.evaluate(() => window.NAMQ.ready); await ep.waitForTimeout(2500);
   const ee = await ep.evaluate(() => ({ dir: document.documentElement.dir, exp: document.getElementById("goExport").textContent, prod: (document.querySelector("#prod span") || {}).textContent, lang: document.querySelector("[data-lang-toggle]").textContent, label: (document.querySelector("#fields label.t") || {}).textContent, sizes: (document.querySelector(".sizes") || {}).textContent || "" }));
   ok("المحرّر بالإنجليزية", ee.dir === "ltr" && ee.exp === "Export" && /Static/.test(ee.prod || "") && ee.lang === "العربية", JSON.stringify(ee));
-  ok("المحرّر: «متوفر بمقاسات أخرى»", /Also available in/.test(ee.sizes) && /1080×1350/.test(ee.sizes), ee.sizes);
+  // بعد إخفاء المنتجات التجريبية لا يوجد قالب بأكثر من مقاس: لا يظهر القسم إطلاقًا
+  ok("المحرّر: لا «مقاسات أخرى» لقالب بمقاس واحد", ee.sizes === "", ee.sizes);
   await ep.screenshot({ path: path.join(OUT, "editor-" + mode + "-en.png") });
   // الاشتراك بالإنجليزية
   const pp = await ctx.newPage(); watch(pp, "plans");

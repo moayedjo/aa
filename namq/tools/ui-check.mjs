@@ -31,19 +31,19 @@ ok("الرئيسية: 5 أقسام + الكل", cats.length === 6, cats.map((c) 
 ok("بطاقات الأقسام مع الأقسام الفرعية", (await page.$$("#view .catcard")).length === 5 && (await page.textContent("#view .catcard")).includes("·"));
 const rails = await page.$$eval("section.sec", (s) => s.map((x) => x.querySelector("h2").textContent + ":" + x.querySelectorAll(".tile").length));
 ok("الرئيسية تعرض كل القوالب (شبكة عند قلة القوالب، صفوف أفقية عند كثرتها)", rails.reduce((n, r) => n + +r.split(":")[1], 0) >= 5, rails.join(" | "));
-ok("معاينة مرسومة لكل قالب", await page.$$eval("canvas[data-t]", (c) => c.length >= 5 && c.every((x) => x.width === 270 && x.dataset.done === "1")));
+ok("معاينة لكل قالب (صورة القالب أو رسم)", await page.$$eval(".grid .tile:not(.sk)", (ts) => ts.length >= 5 && ts.every((t) => { const c = t.querySelector("canvas[data-t]"), i = t.querySelector("img"); return (c && c.dataset.done === "1") || (i && i.complete && i.naturalWidth > 0); })));
 const t0 = await page.$eval(".tile", (t) => [t.querySelector(".name").textContent.trim(), t.querySelector(".size").textContent.trim(), t.querySelector(".price").textContent.trim(), t.querySelector(".kind").textContent]);
 ok("البطاقة: اسم مختصر + مقاس + سعر + نوع", /\d+×\d+/.test(t0[1]) && /د\.إ/.test(t0[2]) && !t0[0].includes("تجريبي"), t0.join(" | "));
 ok("لا تمرير أفقي للصفحة", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 await page.screenshot({ path: path.join(out, "ui-home.png"), fullPage: true });
 
 await page.click('.seg [data-kind="متحرك"]'); await page.waitForTimeout(300);
-ok("تصفية «متحرك»", await page.$$eval(".tile .kind", (k) => k.length >= 1 && k.every((x) => x.textContent === "متحرك")));
+ok("تصفية «متحرك»: قوالبه فقط أو رسالة واضحة", await page.$$eval(".tile .kind", (k) => k.every((x) => x.textContent === "متحرك")) && ((await page.$$(".tile .kind")).length >= 1 || /لا توجد|قريبًا/.test(await page.textContent("#view"))), await page.textContent("#view").then((t) => t.slice(0, 120)));
 await page.click('.seg [data-kind="ثابت"]'); await page.waitForTimeout(300);
 ok("تصفية «ثابت»", await page.$$eval(".tile .kind", (k) => k.length >= 4 && k.every((x) => x.textContent === "ثابت")));
 await page.click('.seg [data-kind=""]');
-await page.fill("#q", "عيد"); await page.waitForTimeout(2500);
-ok("البحث «عيد»", (await page.$$(".grid .tile")).length === 1 && (await page.textContent(".sechead h2")) === "نتائج البحث");
+await page.fill("#q", "زفاف"); await page.waitForTimeout(2500);
+ok("البحث «زفاف»", (await page.$$(".grid .tile")).length === 1 && (await page.textContent(".sechead h2")) === "نتائج البحث");
 await page.fill("#q", "زززز"); await page.waitForTimeout(2500);
 ok("بحث بلا نتائج يعرض رسالة واضحة", (await page.textContent(".empty")).includes("لا توجد نتائج"));
 
@@ -51,17 +51,18 @@ const res = [];
 for (const [name, href] of cats.slice(1)) {
   await go(href);
   const n = (await page.$$(".grid .tile")).length, subs = await page.$$eval("#subs .chip", (c) => c.map((x) => x.textContent));
-  res.push(`${name}: ${n} قالب، فرعي [${subs.join("، ")}]`);
+  const soon = n === 0 && (await page.textContent("#view")).includes("قريبًا");
+  res.push(`${name}: ${n || (soon ? "قريبًا" : 0)} قالب، فرعي [${subs.join("، ")}]`);
   if (name.includes("الأفراح")) {
-    await page.click('#subs [data-sub="خطوبة"]'); await page.waitForTimeout(2500);
-    const a = (await page.$$(".grid .tile")).length;
     await page.click('#subs [data-sub="زفاف"]'); await page.waitForTimeout(2500);
+    const a = (await page.$$(".grid .tile")).length;
+    await page.click('#subs [data-sub="خطوبة"]'); await page.waitForTimeout(2500);
     const b = await page.textContent(".grid");
-    ok("القسم الفرعي «خطوبة» يعرض قالبه و«زفاف» فارغ برسالة", a === 1 && b.includes("زفاف"), `خطوبة=${a}`);
+    ok("القسم الفرعي «زفاف» يعرض قالبه و«خطوبة» فارغ برسالة", a === 1 && b.includes("خطوبة"), `زفاف=${a}`);
     await page.screenshot({ path: path.join(out, "ui-category.png"), fullPage: true });
   }
 }
-ok("كل قسم يفتح وفيه قوالب وأقسام فرعية", res.length === 5 && res.every((r) => /: [1-9]/.test(r) && !r.includes("[]")), "\n  " + res.join("\n  "));
+ok("كل قسم يفتح وفيه قوالب وأقسام فرعية", res.length === 5 && res.every((r) => /: ([1-9]|قريبًا)/.test(r) && !r.includes("[]")) && res.filter((r) => /: [1-9]/.test(r)).length >= 2, "\n  " + res.join("\n  "));
 await go("/index.html?cat=xxxx");
 ok("قسم غير موجود", (await page.textContent("#view")).includes("غير موجود"));
 

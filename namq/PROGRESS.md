@@ -230,3 +230,10 @@
 - Subscription plans: while payments are off (PAYMENTS_ON=false in plans-page.js), the button reads «متاح قريبًا» and is disabled, so no checkout opens that can't complete.
 - Party kit: two new styles from the user's own backgrounds: «قوس الورد» (default for weddings and engagements) and «غيمة زرقاء» (default for newborns).
 - Live: verify-kit 24/24, verify-extras 9/9, ui-check 26 PASS, no JS errors.
+
+## 2026-12-10 (2) — Owner details, hidden demos, kit price
+- Policies approved: «مسودة» notice removed, last-updated date added, operator نمق — الأردن, Jordanian law, refund requests within 14 days, data requests answered within 7 days, contact section (WhatsApp +962 79 028 8172, dxb3@yahoo.com). Help page has a «كيف أتواصل معكم؟» entry.
+- 6 demo products «(تجريبي)» hidden in Wix Stores (visible=false, reversible). 5 real templates remain; empty categories show «ستُضاف قريبًا».
+- Party kit page shows the price $49 for the full kit + note that payments are off and downloads are free for now.
+- Tests updated to the real catalog (no demos): ui-check 26/26, verify-kit 24/24, verify-extras 9/9, verify-cms 9/9 (live + local).
+- Nano Banana prompts (no text): assets/brief/برومبتات-نانو-بنانا.md
