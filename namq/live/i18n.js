@@ -35,7 +35,7 @@
     /* الاشتراك */
     "اشتراك نمق — كل القوالب بلا حدود": "Namq subscription — every template, unlimited", "الاشتراك": "Subscription",
     "الشراء المنفرد لكل قالب متاح دائمًا من صفحة القوالب. الدفع غير مفعّل بعد في هذه النسخة التجريبية.": "You can always buy single templates from the templates page. Payment isn't enabled yet in this demo.",
-    "لا توجد باقات اشتراك متاحة حاليًا.": "No subscription plans are available right now.", "جارٍ التحويل إلى الدفع…": "Redirecting to checkout…", "اشترك": "Subscribe",
+    "لا توجد باقات اشتراك متاحة حاليًا.": "No subscription plans are available right now.", "جارٍ التحويل إلى الدفع…": "Redirecting to checkout…", "اشترك": "Subscribe", "متاح قريبًا": "Available soon",
     "سنويًا": "per year", "شهريًا": "per month", "أسبوعيًا": "per week",
     "اشتراك شهري": "Monthly plan", "اشتراك سنوي": "Yearly plan",
     "كل القوالب الثابتة والمتحركة، يتجدد شهريًا.": "All static and animated templates, renews monthly.",
@@ -48,7 +48,7 @@
     "المناسبة": "Occasion", "الطابع": "Style", "بيانات الحفل": "Event details", "المعازيم": "Guests", "التصاميم المطلوبة": "Designs to include", "ملفاتك": "Your files",
     "عرس": "Wedding", "زفاف وحفل عرس": "Wedding celebration", "خطوبة": "Engagement", "حفل خطوبة أو ملكة": "Engagement or katb al-kitab",
     "عيد ميلاد": "Birthday", "للصغار والكبار": "For kids and adults", "مولود جديد": "New baby", "حفل استقبال المولود": "Baby welcome party",
-    "وردي وذهبي": "Rose & gold", "عاجي وزيتوني": "Ivory & olive", "كحلي وذهبي": "Navy & gold", "سماوي ناعم": "Soft sky", "زهري ناعم": "Soft blush", "مرح وملوّن": "Playful colors",
+    "وردي وذهبي": "Rose & gold", "عاجي وزيتوني": "Ivory & olive", "كحلي وذهبي": "Navy & gold", "سماوي ناعم": "Soft sky", "زهري ناعم": "Soft blush", "مرح وملوّن": "Playful colors", "قوس الورد": "Rose arch", "غيمة زرقاء": "Blue cloud",
     "خط الأسماء": "Names font", "تلقائي حسب الطابع": "Automatic (from style)", "رقعة — Aref Ruqaa": "Ruqaa — Aref Ruqaa", "نسخ — Amiri": "Naskh — Amiri", "كوفي — Reem Kufi": "Kufi — Reem Kufi", "حديث — Tajawal": "Modern — Tajawal",
     "إضافة البسملة": "Add Basmala", "المساعدة والأسئلة الشائعة — نمق": "Help & FAQ — Namq", "الشروط والسياسات — نمق": "Terms & policies — Namq", "إضافة التاريخ الهجري": "Add Hijri date", "مشاركة": "Share", "الداعون": "Hosts", "عبارة الدعوة": "Invitation line", "الاسم": "Name", "الاسم الثاني": "Second name", "سطر إضافي": "Extra line",
     "التاريخ": "Date", "الوقت": "Time", "المكان": "Venue", "ملاحظة (اختياري)": "Note (optional)", "للتأكيد والاستفسار (اختياري)": "RSVP contact (optional)",

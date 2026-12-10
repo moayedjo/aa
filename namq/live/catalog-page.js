@@ -184,6 +184,7 @@ function drafts() {
 }
 
 /* ---------- التحميل ---------- */
+const normAr = (s) => String(s || "").replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").toLowerCase();
 const CK = "namq-catalog-v1";
 function fromCache() {
   if (catSlug || state.q || state.sub || state.all) return false;
@@ -204,11 +205,18 @@ async function load() {
     }
     const search = search0;
     const main = early || searchCatalog({ limit: 100, categoryId: state.cat ? state.cat.id : null, search: search || undefined });
+    /* بحث يتسامح مع الإملاء: أ/إ/آ=ا، ة=ه، ى=ي، بلا تشكيل؛ يُضاف لنتائج Wix */
+    const loose = search ? searchCatalog({ limit: 100, categoryId: state.cat ? state.cat.id : null }).catch(() => null) : null;
     if (!catSlug && (!Object.keys(state.byCat).length || state.cached)) {
       const lists = await Promise.all(state.cats.map((c) => searchCatalog({ limit: 12, categoryId: c.id }).then((r) => r.products).catch(() => [])));
       state.cats.forEach((c, i) => { state.byCat[c.id] = lists[i]; lists[i].forEach((p) => { if (!state.catOf[p.id]) state.catOf[p.id] = c; }); });
     }
     state.all = (await main).products;
+    if (loose) {
+      const words = normAr(search).split(/\s+/).filter(Boolean), have = new Set(state.all.map((p) => p.id));
+      const extra = (((await loose) || {}).products || []).filter((p) => !have.has(p.id) && words.every((w) => normAr(p.name).includes(w)));
+      state.all = state.all.concat(extra);
+    }
     if (!catSlug && !search) { state.cached = false; const co = {}; for (const [pid, c] of Object.entries(state.catOf)) co[pid] = c.id; store.set(CK, { t: Date.now(), cats: state.cats, all: state.all, byCat: state.byCat, catOf: co }); }
     const eng = state.all.find((p) => String(p.name).includes("خطوبة"));
     if (eng) $("hero").href = info(eng).href;

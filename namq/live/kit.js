@@ -15,6 +15,8 @@ const THEMES = {
   navy:  { name: "كحلي وذهبي", bg: ["#22304F", "#111A2D"], ink: "#F3E6CC", name2: "#E7C98E", accent: "#D2AE69", soft: "#3A4A73", title: "Aref Ruqaa", body: "Tajawal", orn: "frame" },
   sky:   { name: "سماوي ناعم", bg: ["#F0F7FC", "#D6E9F6"], ink: "#24496A", name2: "#2D6390", accent: "#D9A84E", soft: "#B9DAF0", title: "Reem Kufi", body: "Tajawal", orn: "dots" },
   blush: { name: "زهري ناعم", bg: ["#FFF4F6", "#FBDDE5"], ink: "#6A2E45", name2: "#B4466E", accent: "#D9A84E", soft: "#F7C3D2", title: "Reem Kufi", body: "Tajawal", orn: "dots" },
+  roses: { name: "قوس الورد", bg: ["#F7DCDF", "#F3D2D6"], ink: "#6B3F4A", name2: "#9C4A63", accent: "#A8823F", soft: "#F2C9D0", title: "Aref Ruqaa", body: "Tajawal", orn: "image", img: "https://static.wixstatic.com/media/114573_0ba08b67e8404b72a6bb8126626527f2~mv2.jpg", pad: [.17, .2] },
+  cloud: { name: "غيمة زرقاء", bg: ["#DCEBF7", "#C9DFF2"], ink: "#2D5A88", name2: "#2D5A88", accent: "#B08A3E", soft: "#BFDDF0", title: "Aref Ruqaa", body: "Tajawal", orn: "image", img: "https://static.wixstatic.com/media/114573_8ed44b8712d64f84a4cd80eff1665502~mv2.jpg", pad: [.2, .22] },
   party: { name: "مرح وملوّن", bg: ["#FFF8E9", "#FFE8C4"], ink: "#3B2A5A", name2: "#E8505B", accent: "#F2A93B", soft: "#7FD1C7", title: "Reem Kufi", body: "Tajawal", orn: "confetti", pal: ["#E8505B", "#F2A93B", "#7FD1C7", "#6C5CE7", "#F9D56E"] },
 };
 const FONTS = [["Aref Ruqaa", "رقعة — Aref Ruqaa"], ["Amiri", "نسخ — Amiri"], ["Reem Kufi", "كوفي — Reem Kufi"], ["Tajawal", "حديث — Tajawal"]];
@@ -22,7 +24,7 @@ const FONTS = [["Aref Ruqaa", "رقعة — Aref Ruqaa"], ["Amiri", "نسخ — 
 /* ---------- المناسبات ---------- */
 const OCC = {
   wedding: {
-    name: "عرس", hint: "زفاف وحفل عرس", themes: ["rose", "ivory", "navy"], couple: true, label: "حفل زفاف", welcome: "بكم في حفل زفاف",
+    name: "عرس", hint: "زفاف وحفل عرس", themes: ["roses", "rose", "ivory", "navy"], couple: true, label: "حفل زفاف", welcome: "بكم في حفل زفاف",
     order: ["basmala", "hosts", "intro", "names", "div", "date", "time", "venue", "note", "rsvp", "closing"],
     d: { basmala: true, hosts: "عائلة الأحمد وعائلة السالم", intro: "يتشرفون بدعوتكم لحضور حفل زفاف", name1: "أحمد", name2: "سارة", sub: "",
       date: "2026-12-11", time: "20:00", venue: "قاعة الريم — دبي", note: "جنة الأطفال منازلهم", rsvp: "", closing: "وبحضوركم يكتمل فرحنا",
@@ -30,7 +32,7 @@ const OCC = {
     labels: { name1: "اسم العريس", name2: "اسم العروس" },
   },
   engagement: {
-    name: "خطوبة", hint: "حفل خطوبة أو ملكة", themes: ["rose", "navy", "ivory"], couple: true, label: "حفل خطوبة", welcome: "بكم في حفل خطوبة",
+    name: "خطوبة", hint: "حفل خطوبة أو ملكة", themes: ["roses", "rose", "navy", "ivory"], couple: true, label: "حفل خطوبة", welcome: "بكم في حفل خطوبة",
     order: ["basmala", "hosts", "intro", "names", "div", "date", "time", "venue", "note", "rsvp", "closing"],
     d: { basmala: true, hosts: "عائلة المنصوري وعائلة الحسن", intro: "يسعدهم دعوتكم لحضور حفل خطوبة", name1: "خالد", name2: "نور", sub: "",
       date: "2026-12-04", time: "19:30", venue: "فندق القصر — عمّان", note: "", rsvp: "", closing: "بحضوركم تكتمل فرحتنا",
@@ -46,7 +48,7 @@ const OCC = {
     labels: { name1: "اسم صاحب/ة الحفل", sub: "سطر العمر" },
   },
   newborn: {
-    name: "مولود جديد", hint: "حفل استقبال المولود", themes: ["sky", "blush", "ivory"], couple: false, label: "حفل استقبال المولود", welcome: "بكم في حفل استقبال",
+    name: "مولود جديد", hint: "حفل استقبال المولود", themes: ["cloud", "sky", "blush", "ivory"], couple: false, label: "حفل استقبال المولود", welcome: "بكم في حفل استقبال",
     order: ["basmala", "intro", "names", "sub", "div", "date", "time", "venue", "note", "rsvp", "hosts", "closing"],
     d: { basmala: true, hosts: "عائلة النعيمي", intro: "رزقنا الله بمولودنا", name1: "يوسف", name2: "", sub: "ويسعدنا دعوتكم لحفل استقباله",
       date: "2026-12-12", time: "18:00", venue: "منزل العائلة — العين", note: "", rsvp: "", closing: "شاكرين دعواتكم",
@@ -116,7 +118,23 @@ function divider(c, x, y, wd, th) {
 function blob(c, x, y, r, color, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, color); g.addColorStop(1, color + "00"); c.save(); c.globalAlpha = a; c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); c.restore(); }
 
 /* الخلفية والزخرفة حسب الطابع؛ W×H مساحة الرسم الحالية */
+/* طوابع بخلفية مصممة (صورة): تملأ المساحة كاملة؛ إن اختلفت النسبة تظهر الصورة كاملة فوق نسخة مموّهة منها */
+const IMGS = {};
+function themeImg(th) {
+  if (!th.img) return null;
+  let im = IMGS[th.img];
+  if (!im) { im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => { thumbs(); refresh(); }; im.src = th.img; IMGS[th.img] = im; }
+  return im.complete && im.naturalWidth ? im : null;
+}
+const imgReady = (th) => new Promise((r) => { if (!th.img || themeImg(th)) return r(); const im = IMGS[th.img]; im.addEventListener("load", r, { once: true }); im.addEventListener("error", r, { once: true }); setTimeout(r, 15000); });
+function drawFit(c, im, W, H) {
+  const iw = im.naturalWidth, ih = im.naturalHeight, cov = Math.max(W / iw, H / ih), con = Math.min(W / iw, H / ih);
+  if (Math.abs(iw / ih - W / H) < .02) { c.drawImage(im, 0, 0, W, H); return; }
+  c.save(); c.filter = "blur(" + Math.round(Math.min(W, H) * .03) + "px)"; c.drawImage(im, (W - iw * cov) / 2, (H - ih * cov) / 2, iw * cov, ih * cov); c.restore();
+  c.drawImage(im, (W - iw * con) / 2, (H - ih * con) / 2, iw * con, ih * con);
+}
 function paintBg(c, W, H, th, { small = false, seed = 7 } = {}) {
+  if (th.orn === "image") { const im = themeImg(th); if (im) { drawFit(c, im, W, H); return; } }
   const g = c.createLinearGradient(0, 0, W * .3, H); g.addColorStop(0, th.bg[0]); g.addColorStop(1, th.bg[1]);
   c.fillStyle = g; c.fillRect(0, 0, W, H);
   const m = Math.min(W, H), R = rng(seed), lw = Math.max(1, m * .004);
@@ -214,7 +232,7 @@ function invite(c, W, H, { slot = false } = {}) {
     else if (key === "rsvp") many(d.rsvp, bf, 400, 28, th.ink, 10, .75);
     else if (key === "closing") one(d.closing, tf, 400, 52, th.accent, 0);
   }
-  const top = H * (th.orn === "arch" ? .15 : th.orn === "confetti" ? .12 : .09), bot = H * .075;
+  const top = H * (th.pad ? th.pad[0] : th.orn === "arch" ? .15 : th.orn === "confetti" ? .12 : .09), bot = H * (th.pad ? th.pad[1] : .075);
   const total = B.reduce((s, b) => s + b.h, 0) * u, avail = H - top - bot;
   const k = Math.max(.55, Math.min(H / W > 1.6 ? 1.6 : 1.35, avail / total));
   let y = top + (avail - total * k) / 2;
@@ -441,7 +459,7 @@ $("build").onclick = async () => {
   const prog = (id, frac, label) => { fill.style.width = Math.round(((doneW + weight(id) * frac) / totalW) * 100) + "%"; msg.textContent = label; };
   const num = (i) => String(i + 1).padStart(2, "0");
     try {
-    await fontsReady();
+    await fontsReady(); await imgReady(TH());
     for (const [ji, id] of jobs.entries()) {
       const p = PIECES.find((x) => x.id === id), pre = num(ji) + "-";
       prog(id, 0, "جارٍ تجهيز: " + tr(p.name));

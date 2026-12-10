@@ -32,7 +32,7 @@ try {
   await pg.waitForFunction(() => window.NAMQKIT && document.fonts.status === "loaded");
   await pg.waitForTimeout(700);
   ok("أربع مناسبات ظاهرة", (await pg.locator(".occ").count()) === 4);
-  ok("ثلاثة طوابع للعرس", (await pg.locator(".theme").count()) === 3);
+  ok("أربعة طوابع للعرس (منها خلفية مصممة)", (await pg.locator(".theme").count()) === 4);
   await pg.screenshot({ path: path.join(OUT, "kit-" + mode + "-top.png") });
   // رفع ملف Excel
   await pg.setInputFiles("#gfile", path.join(HERE, "guests-sample.xlsx"));

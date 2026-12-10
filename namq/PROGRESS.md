@@ -224,3 +224,9 @@
 - صفحات جديدة: help.html (أسئلة شائعة) وpolicies.html (شروط، خصوصية، استرجاع — مسودة بانتظار اعتماد المالك)، عربي/إنجليزي، مع روابط في الرئيسية.
 - تثبيت تخطيط الكمبيوتر حتى لا تزيحه شارة Wix.
 - الاختبارات: verify-extras 9/9، ui-check 26/26، verify-kit 24/24 (حي).
+
+## 2026-12-10 — Gap fixes (deployed and verified live)
+- Search tolerates common Arabic spelling variants (أ/إ/آ=ا, ة=ه, ى=ي, diacritics ignored): «عقيقه» and «دعوه زفاف» now return results.
+- Subscription plans: while payments are off (PAYMENTS_ON=false in plans-page.js), the button reads «متاح قريبًا» and is disabled, so no checkout opens that can't complete.
+- Party kit: two new styles from the user's own backgrounds: «قوس الورد» (default for weddings and engagements) and «غيمة زرقاء» (default for newborns).
+- Live: verify-kit 24/24, verify-extras 9/9, ui-check 26 PASS, no JS errors.

@@ -1,0 +1,8 @@
+/home/user/aa/namq/test-output/audit/ki-wedding-story.png
+/home/user/aa/namq/test-output/audit/ki-wedding-guest.png
+/home/user/aa/namq/test-output/audit/ki-wedding-a5.png
+/home/user/aa/namq/test-output/audit/ki-wedding-welcome.png
+/home/user/aa/namq/test-output/audit/ki-newborn-story.png
+/home/user/aa/namq/test-output/audit/ki-newborn-guest.png
+/home/user/aa/namq/test-output/audit/ki-newborn-a5.png
+/home/user/aa/namq/test-output/audit/ki-newborn-welcome.png
