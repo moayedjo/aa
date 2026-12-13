@@ -6,7 +6,7 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": 
 const AR = { "per year": "سنويًا", "per month": "شهريًا", "per week": "أسبوعيًا" };
 const money = (t) => { const n = String(t || "").match(/[0-9.,]+/); return n ? Number(n[0].replace(/,/g, "")).toLocaleString("en", { maximumFractionDigits: 2 }) + " د.إ" : t; };
 /* يُفعَّل بعد ترقية باقة Wix وربط Stripe؛ قبلها لا نفتح صفحة دفع لا تكتمل */
-const PAYMENTS_ON = false;
+const PAYMENTS_ON = !!window.NAMQ_PAYMENTS_ON;
 const plans = createPlansStore();
 const purchase = createPlanPurchaseStore();
 
@@ -27,7 +27,7 @@ function render() {
     if ((plan.perks || []).length) html += "<ul>" + plan.perks.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
     if (plan.buyable && !PAYMENTS_ON) html += '<button class="btn" type="button" disabled>متاح قريبًا</button>';
     else if (plan.buyable) {
-      html += '<button class="btn pri" type="button" data-plan="' + esc(plan.id) + '"' + (p.purchasingId ? " disabled" : "") + ">"
+      html += '<button class="btn pri" type="button" data-cycle="' + (/year/.test(plan.billing || "") ? "y" : "m") + '" data-plan="' + esc(plan.id) + '"' + (p.purchasingId ? " disabled" : "") + ">"
         + (busy ? "جارٍ التحويل إلى الدفع…" : "اشترك") + "</button>";
     }
     html += "</article>";
@@ -42,5 +42,5 @@ render();
 plans.start();
 root.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-plan]");
-  if (b) purchase.purchase(b.dataset.plan).catch(() => {});
+  if (b) purchase.purchase(b.dataset.plan, { thankYouPageUrl: location.origin + "/plans.html?sub=" + b.dataset.cycle }).catch(() => {});
 });

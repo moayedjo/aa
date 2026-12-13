@@ -97,6 +97,8 @@
     [/^النص في «(.+)» أطول من مساحته\. عدّله قبل التصدير\.$/, "The text in “$1” is longer than its space. Edit it before exporting."],
     [/^نسخة تجريبية: التصدير مفتوح مؤقتًا إلى حين تفعيل الدفع\. المقاس النهائي (\d+)×(\d+) بكسل.*$/, "Demo: export is open until payment is enabled. Final size $1×$2 px, independent of the preview. The PDF here is an RGB raster image on a page of the same size — not a professional print file."],
     [/^نسخة تجريبية: التصدير مفتوح مؤقتًا إلى حين تفعيل الدفع\. PNG وPDF يُصدَّران من المشهد المرجعي للقالب \(الثانية ([\d.]+)\)\..*$/, "Demo: export is open until payment is enabled. PNG and PDF are exported from the template's reference frame (second $1). MP4 is rendered on an export server with the same engine — not connected on this page."],
+    [/^اضغط زر التنزيل لشراء القالب مرة واحدة.*$/, "Tap a download button to buy this template once. After paying you come back here with your design and download it."],
+    [/^القالب مفتوح لك على هذا الجهاز\. .*$/, "This template is unlocked on this device. PNG for phones and social, PDF for sharing and printing."],
     [/^التنزيل مجاني مؤقتًا في النسخة التجريبية\. المقاس النهائي \u2066?(\d+)×(\d+)\u2069? بكسل.*$/, "Downloads are free for now in this demo. Final size $1×$2 px: PNG for phones and social, PDF for sharing and home printing."],
     [/^التنزيل مجاني مؤقتًا في النسخة التجريبية\. فيديو MP4.*$/, "Downloads are free for now in this demo. The full-length MP4 video is recorded in your browser (it takes as long as the video); PNG and PDF come from the main frame."],
     [/^جارٍ تسجيل الفيديو…( (\d+)٪)?$/, "Recording video… $2%"],

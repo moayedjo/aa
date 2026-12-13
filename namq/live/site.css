@@ -163,3 +163,6 @@ body:not(.store) .top{position:static}
   .page{padding-bottom:40px}
   .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
+
+/* عند تفعيل الدفع تختفي إشارات النسخة التجريبية */
+.pay-on .beta{display:none!important}
