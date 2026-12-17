@@ -4,13 +4,13 @@ import sys, os, glob, json, colorsys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(__file__))
-from catalog import ITEMS, K
+import importlib; _m = importlib.import_module(os.environ.get("CATALOG", "catalog")); ITEMS, K = _m.ITEMS, _m.K
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 ONLY = sys.argv[3].split(",") if len(sys.argv) > 3 else None
 os.makedirs(OUT, exist_ok=True)
 FILES = sorted(glob.glob(os.path.join(SRC, "*.jpg")))
-assert len(FILES) == 72, len(FILES)
+assert len(FILES) == len(ITEMS), len(FILES)
 FD = "/home/claude/nb/fonts/"
 FONT = {("Tajawal",400):"Tajawal-Regular.ttf",("Tajawal",500):"Tajawal-Medium.ttf",("Tajawal",700):"Tajawal-Bold.ttf",
         ("Aref Ruqaa",400):"ArefRuqaa-Regular.ttf",("Aref Ruqaa",700):"ArefRuqaa-Bold.ttf",
@@ -164,6 +164,14 @@ for idx, cat, key, title, kind in ITEMS:
     dark, cols = palette(bg, acc)
     d = ImageDraw.Draw(im)
     els, scale = layout(K[kind], y0, y1, cols, d)
+    ov = getattr(_m, "OVR", {}).get(key)
+    if ov:
+        for e in els:
+            if e["type"] == "text":
+                e["x"], e["box"]["w"], e["y"] = ov[0], ov[1], e["y"] + ov[2]
+                if len(ov) > 3:
+                    e["size"] = round(e["size"] * ov[3]); e["y"] = round(ov[2] + (y0 + y1) / 2 + (e["y"] - ov[2] - (y0 + y1) / 2) * ov[3])
+            else: e["frame"]["x"], e["frame"]["y"] = ov[0], e["frame"]["y"] + ov[2]
     fonts = ["Aref Ruqaa", "Amiri", "Reem Kufi", "Tajawal"]
     defn = {"name": title, "kind": "static", "w": 1080, "h": 1920, "fonts": fonts, "customFonts": [],
             "bgUrl": "", "newText": {"in": 0.5, "out": 99}, "elements": els}
