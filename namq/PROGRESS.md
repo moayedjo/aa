@@ -286,3 +286,5 @@
 - Open: unlock after payment trusts `?paid=1` in the URL (anyone can add it) — needs server-side check of the order before payments go on.
 
 - 2026-12-17: removed URL unlock (?paid=1 / ?sub=) from pay-config.js (live + repo). Server-side order check to be added at launch, per user.
+
+- 2026-12-17: added fonts (user-supplied, all OFL; loaded from Google Fonts): Noto Naskh Arabic, Rakkas, Aref Ruqaa Ink, Reem Kufi Ink, Blaka Ink (Ink = colour fonts, ignore text colour), Google Sans (Latin only, chip shows "Aa"). EXTRA_FONTS always appended to the picker, even when a template sets its own font list.

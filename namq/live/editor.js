@@ -1,6 +1,7 @@
 "use strict";
 let W=1080,H=1920;
-const FONTS=["Tajawal","Amiri","Aref Ruqaa","Reem Kufi"];
+const EXTRA_FONTS=["Noto Naskh Arabic","Rakkas","Aref Ruqaa Ink","Reem Kufi Ink","Blaka Ink","Google Sans"];const LATIN_FONTS=["Google Sans"];
+const FONTS=["Tajawal","Amiri","Aref Ruqaa","Reem Kufi",...EXTRA_FONTS];
 const COLORS=["#3F2E5C","#222222","#D94F70","#8A6A3B","#1F5A5A","#FFFFFF"];
 /* تعريف القالب الأصلي — مفصول عن مشروع العميل */
 const TEMPLATES={
@@ -26,7 +27,7 @@ const fget=k=>new Promise(r=>{try{const q=indexedDB.open("namq",1);q.onupgradene
 async function loadCustom(){if(!TPLID)return;try{const t=JSON.parse(localStorage.getItem("namq-tpls")||"[]").find(x=>x.id===TPLID);if(!t)return;
   CUSTOM=JSON.parse(JSON.stringify(t));CUSTOM.id=t.id+"@"+(t.v||0);W=t.w;H=t.h;
   for(const f of t.customFonts||[]){const b=await fget("font:"+f);if(b){const ff=new FontFace(f,await b.arrayBuffer());await ff.load();document.fonts.add(ff)}}
-  if(t.fonts&&t.fonts.length){FONTS.length=0;FONTS.push(...t.fonts)}
+  if(t.fonts&&t.fonts.length){FONTS.length=0;FONTS.push(...t.fonts,...EXTRA_FONTS.filter(f=>!t.fonts.includes(f)))}
   const b=await fget("bg:"+t.id);if(b){const u=URL.createObjectURL(b);
     if(t.kind==="video"){vid.src=u;await new Promise(r=>{vid.onloadeddata=r;vid.onerror=r;setTimeout(r,4000)})}
     else{bgImg=new Image();await new Promise(r=>{bgImg.onload=r;bgImg.onerror=()=>{bgImg=null;r()};bgImg.src=u})}}
@@ -38,7 +39,7 @@ async function loadRemote(){if(TPLID||!SLUG||CUSTOM)return;try{const{wixRequest}
   const r=await wixRequest("/wix-data/v2/items/query",{method:"POST",body:{dataCollectionId:"NamqTemplates",query:{filter:{productSlug:SLUG,published:true},paging:{limit:1}}}});
   const it=(r.dataItems||[])[0];if(!it)return;const d=it.data||{},t=JSON.parse(d.definition||"{}");if(!t.elements)return;
   CUSTOM=t;CUSTOM.id="cms-"+it.id+"@"+(d._updatedDate&&d._updatedDate.$date||d._updatedDate||"");W=t.w||1080;H=t.h||1920;
-  if(t.fonts&&t.fonts.length){FONTS.length=0;FONTS.push(...t.fonts)}
+  if(t.fonts&&t.fonts.length){FONTS.length=0;FONTS.push(...t.fonts,...EXTRA_FONTS.filter(f=>!t.fonts.includes(f)))}
   for(const ff of t.fontFiles||[]){try{if(!ff||!/^https:\/\//.test(ff.url||""))continue;const f=new FontFace(ff.name,`url("${ff.url}")`);await f.load();document.fonts.add(f);if(!FONTS.includes(ff.name))FONTS.push(ff.name)}catch(e){/* خط غير متاح: يُستخدم البديل */}}
   const src=wixMedia(t.kind==="video"?d.backgroundVideo:d.background)||t.bgUrl||"";
   if(src){if(t.kind==="video"){vid.crossOrigin="anonymous";vid.src=src;await new Promise(r=>{vid.onloadeddata=r;vid.onerror=r;setTimeout(r,6000)})}
@@ -145,7 +146,7 @@ function build(){const F=$("fields");F.innerHTML="";
       <div class="warn" data-warn="${e.id}">النص أطول من المساحة المخصصة له حتى بعد تصغيره. اختصر النص أو صغّر الخط من «تنسيق النص» — لن نقصّه تلقائيًا.</div>
       <div class="row" style="margin-top:8px"><button class="btn" data-act="fmt" data-id="${e.id}">تنسيق النص</button><span class="lbl">اسحب النص في المعاينة لتحريكه</span></div>
       <div class="fmt ${sel===e.id&&S.fmtOpen===e.id?"on":""}" id="fmt-${e.id}">
-        <div class="lbl">الخط</div><div class="chips">${FONTS.map(f=>`<button class="chip" style="font-family:'${f}'" data-act="font" data-id="${e.id}" data-v="${f}" aria-pressed="${e.font===f}">نمق</button>`).join("")}</div>
+        <div class="lbl">الخط</div><div class="chips">${FONTS.map(f=>`<button class="chip" style="font-family:'${f}'" data-act="font" data-id="${e.id}" data-v="${f}" aria-pressed="${e.font===f}">${LATIN_FONTS.includes(f)?"Aa":"نمق"}</button>`).join("")}</div>
         <div class="lbl">اللون</div><div class="chips">${COLORS.map(k=>`<button class="sw" style="background:${k}" data-act="color" data-id="${e.id}" data-v="${k}" aria-pressed="${e.color===k}" aria-label="لون ${k}"></button>`).join("")}<input type="color" data-act="colorIn" data-id="${e.id}" value="${e.color}" aria-label="لون مخصص" style="width:40px;height:32px;border:0;background:none;padding:0"></div>
         <div class="lbl">الحجم</div><input type="range" data-act="size" data-id="${e.id}" min="${Math.round(e.base.size*.5)}" max="${Math.round(e.base.size*1.5)}" value="${e.size}" aria-label="الحجم">
         <div class="lbl" style="margin-top:8px">المحاذاة</div><div class="chips">${[["right","يمين"],["center","وسط"],["left","يسار"]].map(([v,n])=>`<button class="chip" style="font-size:14px" data-act="align" data-id="${e.id}" data-v="${v}" aria-pressed="${e.align===v}">${n}</button>`).join("")}</div>
