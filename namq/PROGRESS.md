@@ -277,3 +277,10 @@
 - catalog6.py: new kinds `wedding_photo` (photo slot «صورة العرسان» + text under frame) and `newspaper`; build.py gained per-key PHOTO (image frame) and BAND (forced text band).
 - Photo templates: emerald arch, blush circle, lace oval, gold oval.
 - Wix: 40 media, 20 visible digital products (24 AED) in الأفراح, CMS 20. Store total ≈ 209 templates. Checked live editor on "إطار ذهبي وورد".
+
+## QC pass (2026-12-17)
+- Data: 209 visible products, all DIGITAL, 24 AED, exactly one category each (wed 59, eid 42, personal 39, baby 35, social 34); every one has a published CMS definition; all backgrounds load. 11 hidden products remain (6 "(تجريبي)" drafts, 5 old hidden duplicates).
+- Layout (live editor fonts, 211 defs): 0 overflow, smallest auto-shrink 92%, no text/photo collisions except baby photo template (checked visually: fine).
+- Fix: editor.html loaded Aref Ruqaa 400 only → bold names were synthetic. Now loads Amiri/Aref Ruqaa 400;700, Reem Kufi 400..700, Tajawal 400;500;700 (live + repo).
+- Purchase test: cart → Wix hosted checkout shows item + thumbnail + 24 AED; stops at "can't accept online payments" (no payment provider / plan yet). Not paid.
+- Open: unlock after payment trusts `?paid=1` in the URL (anyone can add it) — needs server-side check of the order before payments go on.
