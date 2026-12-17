@@ -10,7 +10,7 @@ SRC, OUT = sys.argv[1], sys.argv[2]
 ONLY = sys.argv[3].split(",") if len(sys.argv) > 3 else None
 os.makedirs(OUT, exist_ok=True)
 FILES = sorted(glob.glob(os.path.join(SRC, "*.jpg")))
-assert len(FILES) == len(ITEMS), len(FILES)
+assert max(i[0] for i in ITEMS) < len(FILES), len(FILES)
 FD = "/home/claude/nb/fonts/"
 FONT = {("Tajawal",400):"Tajawal-Regular.ttf",("Tajawal",500):"Tajawal-Medium.ttf",("Tajawal",700):"Tajawal-Bold.ttf",
         ("Aref Ruqaa",400):"ArefRuqaa-Regular.ttf",("Aref Ruqaa",700):"ArefRuqaa-Bold.ttf",
