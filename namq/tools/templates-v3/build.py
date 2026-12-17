@@ -161,6 +161,10 @@ for idx, cat, key, title, kind in ITEMS:
     im = Image.open(FILES[idx]).convert("RGB").resize((1080, 1920), Image.LANCZOS)
     im.save(f"{OUT}/{key}.jpg", quality=86, optimize=True, progressive=True)
     y0, y1, bg, acc = analyse(im)
+    band = getattr(_m, "BAND", {}).get(key)
+    if band:
+        y0, y1 = band
+        a = np.asarray(im.resize((270, 480)), float); bg = np.median(a[int(y0/4):int(y1/4), 80:190].reshape(-1, 3), 0)
     dark, cols = palette(bg, acc)
     d = ImageDraw.Draw(im)
     els, scale = layout(K[kind], y0, y1, cols, d)
@@ -172,6 +176,9 @@ for idx, cat, key, title, kind in ITEMS:
                 if len(ov) > 3:
                     e["size"] = round(e["size"] * ov[3]); e["y"] = round(ov[2] + (y0 + y1) / 2 + (e["y"] - ov[2] - (y0 + y1) / 2) * ov[3])
             else: e["frame"]["x"], e["frame"]["y"] = ov[0], e["frame"]["y"] + ov[2]
+    ph = getattr(_m, "PHOTO", {}).get(key)
+    if ph:
+        els.insert(0, {"id": "photo", "type": "image", "label": "صورة العرسان", "frame": dict(ph), "resizable": True, "required": False, "movable": False})
     fonts = ["Aref Ruqaa", "Amiri", "Reem Kufi", "Tajawal"]
     defn = {"name": title, "kind": "static", "w": 1080, "h": 1920, "fonts": fonts, "customFonts": [],
             "bgUrl": "", "newText": {"in": 0.5, "out": 99}, "elements": els}
