@@ -201,3 +201,4 @@ body:not(.store) .top{position:static}
 .acc-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
 @media(min-width:760px){.acc-grid{grid-template-columns:220px 1fr;align-items:start}.acc-tabs{flex-direction:column}.acc-tabs button{text-align:start;border-radius:12px}}
 .sidenav a.in .ic{color:var(--pri)}
+.price.free{background:#E9F6EE!important;color:#1F7A45!important}

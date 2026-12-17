@@ -297,3 +297,5 @@
 - Currency switched to USD: all 209 templates 6.49 USD (digital file kept); plans monthly 9.99, yearly 99.99 (−17%); new free plan (0, no end, 1 per buyer).
 - Free plan: 10 templates (2/category) with ribbon «مجاني» (ee75e11c…) and CMS `free: true`; pay-config unlocks them for signed-in members once payments are on.
 - Catalog cache key bumped to namq-catalog-v2.
+
+- 2026-12-17 review: free templates now show a green «مجاني» price tag in the catalog (catalog-page.js info().free + .price.free).

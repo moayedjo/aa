@@ -59,7 +59,8 @@ function info(p) {
   const num = String(p.price || "").match(/[0-9.,]+/);
   const amount = num ? Number(num[0].replace(/,/g, "")).toLocaleString("en", { maximumFractionDigits: 2 }) : "";
   const price = amount ? "$" + amount : p.price || "";
-  return { video, title: parts[0].trim(), size, price, href: "/editor.html?mode=" + (video ? "video" : "static") + "&p=" + encodeURIComponent(p.slug || "") };
+  const free = kinds.includes("مجاني");
+  return { video, free, title: parts[0].trim(), size, price: free ? (lang === "en" ? "Free" : "مجاني") : price, href: "/editor.html?mode=" + (video ? "video" : "static") + "&p=" + encodeURIComponent(p.slug || "") };
 }
 function styleOf(p) {
   const c = state.cat || state.catOf[p.id];
@@ -110,7 +111,7 @@ function tile(p) {
   const pic = p.imageUrl ? `<img loading="lazy" src="${esc(tileImg(p.imageUrl))}" alt="">` : `<canvas data-t="${esc(i.title)}" data-v="${i.video ? 1 : 0}" data-s="${esc(st.key || "_")}" role="img" aria-label="${t("preview")} ${esc(i.title)}"></canvas>`;
   return `<article class="tile">
     <div class="media"><a class="pic" href="${i.href}" tabindex="-1" aria-hidden="true">${pic}${i.video ? `<span class="badge mov">▶ ${t("video")}</span>` : ""}</a>
-    <span class="price">${esc(i.price)}</span>
+    <span class="price${i.free ? " free" : ""}">${esc(i.price)}</span>
     <button class="fav" type="button" data-fav="${esc(p.id)}" aria-pressed="${on}" aria-label="${on ? t("favDel") : t("favAdd")}">${on ? "♥" : "♡"}</button></div>
     <div class="meta"><p class="name"><a href="${i.href}">${esc(i.title)}</a></p>
     <div class="row"><p class="size">${esc(i.size)}</p><span class="kind${i.video ? " mov" : ""}">${i.video ? t("video") : t("static")}</span></div></div></article>`;
