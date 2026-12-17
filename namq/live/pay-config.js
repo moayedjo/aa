@@ -18,6 +18,8 @@ window.NAMQ_PAYMENTS_ON = false;
     on: on,
     unlocked: function (slug) {
       if (!on) return true;
+      /* قوالب الخطة المجانية: مفتوحة لأي عضو مسجّل */
+      try { var tk = JSON.parse(localStorage.getItem("wix-visitor-d2cc7c89-4f19-45b1-a547-f8ceec8f2e53") || "null"); if (window.NAMQ_FREE && tk && tk.role === "member" && tk.refreshToken) return true; } catch (e) {}
       try { return !!(slug && localStorage.getItem("namq-paid-" + slug)) || +localStorage.getItem("namq-sub-until") > Date.now(); } catch (e) { return false; }
     },
     /* شراء قالب واحد: سلة فيها هذا القالب فقط، ثم صفحة الدفع المستضافة في Wix، ثم الرجوع للمحرّر */

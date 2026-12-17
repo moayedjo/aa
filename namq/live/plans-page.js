@@ -1,10 +1,13 @@
 import { createPlansStore } from "/js/wix/plans-store.js";
 import { createPlanPurchaseStore } from "/js/wix/plan-purchase-store.js";
+import { isMember, login } from "/js/namq-auth.js";
 
 const root = document.getElementById("plans");
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const AR = { "per year": "سنويًا", "per month": "شهريًا", "per week": "أسبوعيًا" };
-const money = (t) => { const n = String(t || "").match(/[0-9.,]+/); return n ? Number(n[0].replace(/,/g, "")).toLocaleString("en", { maximumFractionDigits: 2 }) + " د.إ" : t; };
+const num = (t) => { const n = String(t || "").match(/[0-9.,]+/); return n ? Number(n[0].replace(/,/g, "")) : NaN; };
+const isFree = (t) => num(t) === 0 || /free|مجان/i.test(String(t || ""));
+const money = (t) => { if (isFree(t)) return "مجانًا"; const v = num(t); return isNaN(v) ? t : "$" + v.toLocaleString("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
 /* يُفعَّل بعد ترقية باقة Wix وربط Stripe؛ قبلها لا نفتح صفحة دفع لا تكتمل */
 const PAYMENTS_ON = !!window.NAMQ_PAYMENTS_ON;
 const plans = createPlansStore();
@@ -17,15 +20,21 @@ function render() {
   if (list.error) { root.innerHTML = '<p class="alert">' + esc(list.error) + "</p>"; return; }
   if (!list.plans.length) { root.innerHTML = '<p class="note">لا توجد باقات اشتراك متاحة حاليًا.</p>'; return; }
   let html = "";
-  list.plans.forEach((plan) => {
+  const sorted = list.plans.slice().sort((a, b) => (isFree(a.price) ? 0 : num(a.price) || 0) - (isFree(b.price) ? 0 : num(b.price) || 0));
+  const monthly = sorted.find((x) => /month/.test(x.billing || ""));
+  sorted.forEach((plan) => {
     const busy = p.purchasingId === plan.id;
+    const free = isFree(plan.price);
+    const yearly = /year/.test(plan.billing || "");
     html += '<article class="plan"><h2>' + esc(plan.name) + "</h2>"
-      + '<p><span class="amount">' + esc(money(plan.price)) + "</span> " + esc(AR[plan.billing] || plan.billing) + "</p>";
+      + '<p><span class="amount">' + esc(money(plan.price)) + "</span> " + esc(free ? "" : (AR[plan.billing] || plan.billing || "")) + "</p>";
+    if (yearly && monthly) { const save = Math.round((1 - num(plan.price) / (num(monthly.price) * 12)) * 100); if (save > 0) html += '<p class="note"><span class="badge pro">وفّر ' + save + "%</span> مقارنة بالشهري</p>"; }
     (plan.fees || []).forEach((f) => { html += '<p class="note">' + esc(f.name) + " " + esc(f.amount) + "</p>"; });
     if (plan.duration) html += '<p class="note">' + esc(plan.duration) + "</p>";
     if (plan.description) html += "<p>" + esc(plan.description) + "</p>";
     if ((plan.perks || []).length) html += "<ul>" + plan.perks.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
-    if (plan.buyable && !PAYMENTS_ON) html += '<button class="btn" type="button" disabled>متاح قريبًا</button>';
+    if (free) html += isMember() ? '<button class="btn" type="button" disabled>مفعّلة على حسابك</button>' : '<button class="btn pri" type="button" data-join>ابدأ مجانًا</button>';
+    else if (plan.buyable && !PAYMENTS_ON) html += '<button class="btn" type="button" disabled>متاح قريبًا</button>';
     else if (plan.buyable) {
       html += '<button class="btn pri" type="button" data-cycle="' + (/year/.test(plan.billing || "") ? "y" : "m") + '" data-plan="' + esc(plan.id) + '"' + (p.purchasingId ? " disabled" : "") + ">"
         + (busy ? "جارٍ التحويل إلى الدفع…" : "اشترك") + "</button>";
@@ -41,6 +50,8 @@ purchase.subscribe(render);
 render();
 plans.start();
 root.addEventListener("click", (e) => {
+  const j = e.target.closest("button[data-join]");
+  if (j) { j.disabled = true; login("/plans.html").catch(() => { j.disabled = false; }); return; }
   const b = e.target.closest("button[data-plan]");
   if (b) purchase.purchase(b.dataset.plan, { thankYouPageUrl: location.origin + "/plans.html?sub=" + b.dataset.cycle }).catch(() => {});
 });

@@ -58,7 +58,7 @@ function info(p) {
   const size = (parts[1] || "").replace(/\(تجريبي\)/, "").trim().replace(/(\d+×\d+)/g, "\u2066$1\u2069");
   const num = String(p.price || "").match(/[0-9.,]+/);
   const amount = num ? Number(num[0].replace(/,/g, "")).toLocaleString("en", { maximumFractionDigits: 2 }) : "";
-  const price = amount ? (lang === "en" ? "AED " + amount : amount + " د.إ") : p.price || "";
+  const price = amount ? "$" + amount : p.price || "";
   return { video, title: parts[0].trim(), size, price, href: "/editor.html?mode=" + (video ? "video" : "static") + "&p=" + encodeURIComponent(p.slug || "") };
 }
 function styleOf(p) {
@@ -189,7 +189,7 @@ function drafts() {
 
 /* ---------- التحميل ---------- */
 const normAr = (s) => String(s || "").replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").toLowerCase();
-const CK = "namq-catalog-v1";
+const CK = "namq-catalog-v2";
 function fromCache() {
   if (catSlug || state.q || state.sub || state.all) return false;
   const c = store.get(CK, null); if (!c || Date.now() - c.t > 864e5 || !c.all || !c.cats) return false;

@@ -288,3 +288,12 @@
 - 2026-12-17: removed URL unlock (?paid=1 / ?sub=) from pay-config.js (live + repo). Server-side order check to be added at launch, per user.
 
 - 2026-12-17: added fonts (user-supplied, all OFL; loaded from Google Fonts): Noto Naskh Arabic, Rakkas, Aref Ruqaa Ink, Reem Kufi Ink, Blaka Ink (Ink = colour fonts, ignore text colour), Google Sans (Latin only, chip shows "Aa"). EXTRA_FONTS always appended to the picker, even when a template sets its own font list.
+
+## Accounts + plans (2026-12-17)
+- Member login via Wix-hosted page (OAuth PKCE, fragment) → /account.html; allowed redirect URI added to OAuth app d2cc7c89….
+- New: account.html, account-page.js, js/namq-auth.js (login/logout/me/plans/sync), js/account-menu.js (header avatar menu). Sidebar «حسابي». Plans page has the avatar too.
+- Sync: CMS NamqMemberData (insert SITE_MEMBER, read/update/remove SITE_MEMBER_AUTHOR); drafts + favs, newest wins, favs merged. Tested with the owner's account: 16 drafts synced.
+- Member can't read store orders → purchased templates still need the server check at launch.
+- Currency switched to USD: all 209 templates 6.49 USD (digital file kept); plans monthly 9.99, yearly 99.99 (−17%); new free plan (0, no end, 1 per buyer).
+- Free plan: 10 templates (2/category) with ribbon «مجاني» (ee75e11c…) and CMS `free: true`; pay-config unlocks them for signed-in members once payments are on.
+- Catalog cache key bumped to namq-catalog-v2.

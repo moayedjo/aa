@@ -37,7 +37,7 @@ const wixMedia=u=>{if(!u)return"";if(typeof u==="object")u=u.url||u.src||"";if(/
   const m=/^wix:(image|video):\/\/v1\/([^/#]+)/.exec(u);if(!m)return"";return m[1]==="image"?"https://static.wixstatic.com/media/"+m[2]:"https://video.wixstatic.com/video/"+m[2]+"/file"};
 async function loadRemote(){if(TPLID||!SLUG||CUSTOM)return;try{const{wixRequest}=await import("/js/wix/client.js");
   const r=await wixRequest("/wix-data/v2/items/query",{method:"POST",body:{dataCollectionId:"NamqTemplates",query:{filter:{productSlug:SLUG,published:true},paging:{limit:1}}}});
-  const it=(r.dataItems||[])[0];if(!it)return;const d=it.data||{},t=JSON.parse(d.definition||"{}");if(!t.elements)return;
+  const it=(r.dataItems||[])[0];if(!it)return;const d=it.data||{},t=JSON.parse(d.definition||"{}");window.NAMQ_FREE=!!d.free;if(!t.elements)return;
   CUSTOM=t;CUSTOM.id="cms-"+it.id+"@"+(d._updatedDate&&d._updatedDate.$date||d._updatedDate||"");W=t.w||1080;H=t.h||1920;
   if(t.fonts&&t.fonts.length){FONTS.length=0;FONTS.push(...t.fonts,...EXTRA_FONTS.filter(f=>!t.fonts.includes(f)))}
   for(const ff of t.fontFiles||[]){try{if(!ff||!/^https:\/\//.test(ff.url||""))continue;const f=new FontFace(ff.name,`url("${ff.url}")`);await f.load();document.fonts.add(f);if(!FONTS.includes(ff.name))FONTS.push(ff.name)}catch(e){/* خط غير متاح: يُستخدم البديل */}}
