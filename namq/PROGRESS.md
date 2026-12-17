@@ -271,3 +271,9 @@
 - `catalog5.py`: أنواع نص جديدة (أيام وطنية لـ٧ دول، أذكار، دعاء، آية، حديث، عمرة، شعبان، يوم المعلم/الطفل/الأب/المرأة، أكتوبر الوردي، القهوة، الفصول، عزائم فطور/عشاء/مجلس/حديقة/شاي، بطاقة شكر، لوحات الأبواب، ١٠ أنواع أعمال). `OVR` لـ٤ قوالب.
 - لم يُنشأ قسم سادس؛ الوطنية والإسلامية في «الأعياد والمعايدات» (٢٠)، المناسبات العامة والعزائم في «مناسبات شخصية» (١٦)، لوحتا باب المولود في المواليد، لوحة العروس والورق العتيق في الأفراح، الأعمال ١٠.
 - Wix: ١٠٠ صورة، ٥٠ منتجًا ظاهرًا ٢٤ د.إ، ٥٠ سجلًا في NamqTemplates. المجموع ١٨٩ قالبًا ظاهرًا. فحص حي: «اليوم الوطني القطري · أفق الدوحة» يفتح بالسعر والحقول.
+
+## v6 — 20 wedding templates (2026-12-17)
+- Backgrounds from Google Flow (Nano Banana 2.1, direct prompts); styles inspired by andalusi Wedding page, designs original.
+- catalog6.py: new kinds `wedding_photo` (photo slot «صورة العرسان» + text under frame) and `newspaper`; build.py gained per-key PHOTO (image frame) and BAND (forced text band).
+- Photo templates: emerald arch, blush circle, lace oval, gold oval.
+- Wix: 40 media, 20 visible digital products (24 AED) in الأفراح, CMS 20. Store total ≈ 209 templates. Checked live editor on "إطار ذهبي وورد".
