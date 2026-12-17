@@ -8,20 +8,20 @@ const favs = () => store.get("namq-favs", []);
 
 /* ---------- اللغة: واجهة الموقع فقط؛ القوالب ومحتواها عربية دائمًا ---------- */
 const T = {
-  ar: { brand: "نمق", start: "+ ابدأ تصميمًا", tabAll: "القوالب", tabFav: "المفضلة", tabSearch: "بحث", tabMine: "تصاميمي", mine: "تصاميمي", plans: "الاشتراك", close: "إغلاق",
+  ar: { brand: "نمق", start: "+ ابدأ تصميمًا", tabAll: "القوالب", tabFav: "المفضلة", tabSearch: "بحث", tabMine: "تصاميمي", account: "حسابي", mine: "تصاميمي", plans: "الاشتراك", close: "إغلاق",
     search: "ابحث عن قالب…", heroTitle: "صمّم دعوتك بخط عربي", heroText: "اختر قالبًا، اكتب بياناتك، ونزّل تصميمك من تلفونك.",
     kAll: "الكل", kStatic: "ثابت", kVideo: "متحرك", home: "الرئيسية", browse: "تصفّح حسب المناسبة", allT: "كل القوالب", seeAll: "عرض الكل", results: "نتائج البحث", count: (n) => n + " قالب",
-    mineNote: "تصاميمك محفوظة على هذا الجهاز فقط، وتختفي إذا مسحت بيانات المتصفح.", noDrafts: "لا توجد تصاميم بعد. افتح أي قالب وابدأ التعديل.", cont: "متابعة",
+    mineNote: "تصاميمك محفوظة على هذا الجهاز. سجّل دخولك لتنحفظ على حسابك وتلاقيها على أي جهاز.", noDrafts: "لا توجد تصاميم بعد. افتح أي قالب وابدأ التعديل.", cont: "متابعة",
     s1: "اختر قالبًا", s2: "اكتب بياناتك", s3: "نزّل تصميمك", subTitle: "كل القوالب باشتراك واحد", subText: "تخصيص وتنزيل بلا حدود، شهريًا أو سنويًا", foot: "نسخة تجريبية: الدفع غير مفعّل بعد والتنزيل مجاني مؤقتًا.", help: "المساعدة", policies: "الشروط والسياسات",
     favNote: "محفوظة على هذا الجهاز فقط.", favEmptyT: "لا توجد قوالب في المفضلة", favEmpty: "اضغط ♡ على أي قالب ليظهر هنا.", noRes: "لا توجد نتائج", tryOther: "جرّب كلمة أخرى.", noSub: (s) => `لا توجد قوالب «${s}» بعد.`,
     emptyCatT: "لا توجد قوالب هنا بعد", emptyCat: "ستُضاف قريبًا.", noKindT: (k) => `لا توجد قوالب ${k} بعد`, noKind: "جرّب «الكل».", noCatT: "هذا القسم غير موجود", backAll: "عرض كل القوالب",
     loading: "جارٍ تحميل القوالب…", error: "تعذّر تحميل القوالب. تحقق من الاتصال ثم", retry: "أعد المحاولة", favAdd: "إضافة إلى المفضلة", favDel: "إزالة من المفضلة", preview: "معاينة",
     sheetTitle: "ابدأ تصميمك — اختر المناسبة", aed: "د.إ", video: "متحرك", static: "ثابت", h1: "نمق — قوالب تصميم عربية جاهزة",
     kit: "تنسيق حفلات", kitTitle: "تنسيق حفلات — كل تصاميم حفلتك مرة وحدة", kitText: "أدخل بيانات الحفل مرة واحدة ونزّل مجموعة كاملة: دعوات بأسماء المعازيم من ملف Excel، ستوري، بطاقة A5 للطباعة، لوحة ترحيب، أرقام طاولات وملصقات توزيعات.", oWed: "عرس", oEng: "خطوبة", oBday: "عيد ميلاد", oBaby: "مولود جديد" },
-  en: { brand: "Namq", start: "+ Start a design", tabAll: "Templates", tabFav: "Favorites", tabSearch: "Search", tabMine: "My designs", mine: "My designs", plans: "Subscription", close: "Close",
+  en: { brand: "Namq", start: "+ Start a design", tabAll: "Templates", tabFav: "Favorites", tabSearch: "Search", tabMine: "My designs", account: "Account", mine: "My designs", plans: "Subscription", close: "Close",
     search: "Search templates…", heroTitle: "Design your invitation in Arabic calligraphy", heroText: "Pick a template, type your details and download your design from your phone.",
     kAll: "All", kStatic: "Static", kVideo: "Animated", home: "Home", browse: "Browse by occasion", allT: "All templates", seeAll: "See all", results: "Search results", count: (n) => n + (n === 1 ? " template" : " templates"),
-    mineNote: "Your designs are saved on this device only and disappear if you clear browser data.", noDrafts: "No designs yet. Open any template to start.", cont: "Continue",
+    mineNote: "Your designs are saved on this device. Sign in to keep them in your account on every device.", noDrafts: "No designs yet. Open any template to start.", cont: "Continue",
     s1: "Pick a template", s2: "Type your details", s3: "Download", subTitle: "Every template, one subscription", subText: "Unlimited editing and downloads, monthly or yearly", foot: "Demo version: payment isn't enabled yet and downloads are free for now.", help: "Help", policies: "Terms & policies",
     favNote: "Saved on this device only.", favEmptyT: "No favorites yet", favEmpty: "Tap ♡ on any template to keep it here.", noRes: "No results", tryOther: "Try another word.", noSub: (s) => `No “${s}” templates yet.`,
     emptyCatT: "No templates here yet", emptyCat: "Coming soon.", noKindT: (k) => `No ${k.toLowerCase()} templates yet`, noKind: "Try “All”.", noCatT: "This category doesn't exist", backAll: "See all templates",
@@ -47,6 +47,8 @@ const catName = (cat) => (lang === "en" && metaOf(cat).en) || cat.name;
 const params = new URLSearchParams(location.search);
 const catSlug = params.get("cat") || "";
 const state = { view: "all", kind: "", q: "", sub: "", cats: [], cat: null, all: null, byCat: {}, catOf: {}, error: false };
+if (["mine", "fav"].includes(params.get("view"))) state.view = params.get("view");
+window.addEventListener("namq-synced", () => { try { render(); } catch (e) {} });
 
 /* ---------- بيانات المنتج للعرض ---------- */
 function info(p) {
@@ -241,6 +243,7 @@ $("view").addEventListener("click", (e) => {
   const b = e.target.closest("[data-fav]"); if (!b) return;
   const id = b.dataset.fav, f = favs();
   store.set("namq-favs", f.includes(id) ? f.filter((x) => x !== id) : f.concat(id));
+  if (window.NAMQ_SYNC) window.NAMQ_SYNC.queue("namq-favs");
   render();
 });
 const sheet = $("sheet");

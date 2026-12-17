@@ -68,7 +68,7 @@ function newProject(m){const t=T;return{templateId:t.id,kind:t.kind,elements:t.e
 function tpl(){return T}
 function el(id){return S.elements.find(e=>e.id===id)}
 function snap(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();$("undo").disabled=false}
-function save(){if(ADMIN)return;try{S.slug=SLUG;localStorage.setItem(DKEY(),JSON.stringify(S))}catch(e){}}
+function save(){if(ADMIN)return;try{S.slug=SLUG;localStorage.setItem(DKEY(),JSON.stringify(S));if(window.NAMQ_SYNC)window.NAMQ_SYNC.queue(DKEY())}catch(e){}}
 
 /* ---------- الرسم: نفس الدالة للمعاينة والتصدير ---------- */
 function bg(c){if(bgImg){c.drawImage(bgImg,0,0,W,H);return}

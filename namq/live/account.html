@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابي — نمق</title>
+<meta name="robots" content="noindex,nofollow">
+<script src="/pay-config.js"></script>
+<script src="/i18n.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/index.html">‹ نمق<small>تصاميم جاهزة، بلمستك</small></a>
+  <span style="flex:1"></span>
+  <button type="button" class="pill" data-lang-toggle>English</button>
+</header>
+<main class="page acc">
+  <h1 data-ar="حسابي" data-en="My account">حسابي</h1>
+
+  <p class="note" id="msg" role="status" aria-live="polite">جارٍ التحميل…</p>
+
+  <!-- زائر -->
+  <section class="card acc-guest" id="guest" hidden>
+    <h2 data-ar="سجّل دخولك أو أنشئ حسابًا" data-en="Sign in or create an account">سجّل دخولك أو أنشئ حسابًا</h2>
+    <ul class="acc-why">
+      <li data-ar="تصاميمك ومفضلتك محفوظة على حسابك، وبتلاقيها على أي جهاز." data-en="Your designs and favourites stay in your account, on any device.">تصاميمك ومفضلتك محفوظة على حسابك، وبتلاقيها على أي جهاز.</li>
+      <li data-ar="اشتراكك وقوالبك المشتراة بمكان واحد." data-en="Your subscription and purchases in one place.">اشتراكك وقوالبك المشتراة بمكان واحد.</li>
+      <li data-ar="الدخول بالإيميل أو بحساب Google." data-en="Sign in with email or Google.">الدخول بالإيميل أو بحساب Google.</li>
+    </ul>
+    <button type="button" class="btn pri" id="doLogin" data-ar="تسجيل الدخول / إنشاء حساب" data-en="Sign in / Create account">تسجيل الدخول / إنشاء حساب</button>
+    <p class="note" data-ar="بتنفتح صفحة الدخول الآمنة من Wix، وبعدها بترجع لهون." data-en="You'll go to Wix's secure sign-in page, then come back here.">بتنفتح صفحة الدخول الآمنة من Wix، وبعدها بترجع لهون.</p>
+  </section>
+
+  <!-- عضو -->
+  <div class="acc-grid" id="member" hidden>
+    <nav class="acc-tabs" aria-label="أقسام الحساب">
+      <button type="button" data-tab="profile" aria-pressed="true"><span aria-hidden="true">☺</span> <span data-ar="الملف الشخصي" data-en="Profile">الملف الشخصي</span></button>
+      <button type="button" data-tab="plan" aria-pressed="false"><span aria-hidden="true">♛</span> <span data-ar="الاشتراك" data-en="Subscription">الاشتراك</span></button>
+      <button type="button" data-tab="sync" aria-pressed="false"><span aria-hidden="true">☁</span> <span data-ar="المزامنة" data-en="Sync">المزامنة</span></button>
+    </nav>
+
+    <section class="card" data-pane="profile">
+      <div class="acc-id">
+        <span class="avatar big" id="av">ن</span>
+        <div><b id="name"></b><div class="note" id="email"></div><span class="badge" id="badge">مجاني</span></div>
+      </div>
+      <dl class="acc-dl">
+        <dt data-ar="عضو منذ" data-en="Member since">عضو منذ</dt><dd id="since">—</dd>
+        <dt data-ar="رقم الحساب" data-en="Account ID">رقم الحساب</dt><dd><code id="mid"></code> <button type="button" class="btn sm" id="copyId" data-ar="نسخ" data-en="Copy">نسخ</button></dd>
+      </dl>
+      <p class="note" data-ar="إذا تواصلت مع الدعم، ممكن نطلب منك رقم الحساب." data-en="Support may ask for your account ID.">إذا تواصلت مع الدعم، ممكن نطلب منك رقم الحساب.</p>
+      <button type="button" class="btn" id="doLogout" data-ar="تسجيل الخروج" data-en="Sign out">تسجيل الخروج</button>
+    </section>
+
+    <section class="card" data-pane="plan" hidden>
+      <h2 data-ar="اشتراكك" data-en="Your subscription">اشتراكك</h2>
+      <div id="planBox"><p class="note">جارٍ التحميل…</p></div>
+      <h2 style="margin-top:18px" data-ar="قوالبك المشتراة" data-en="Purchased templates">قوالبك المشتراة</h2>
+      <p class="note" data-ar="بتظهر هون القوالب اللي بتشتريها لما يتفعّل الدفع على نمق." data-en="Templates you buy will appear here once payments are live.">بتظهر هون القوالب اللي بتشتريها لما يتفعّل الدفع على نمق.</p>
+    </section>
+
+    <section class="card" data-pane="sync" hidden>
+      <div class="acc-sync">
+        <span class="acc-cloud" aria-hidden="true">☁</span>
+        <b id="syncState">…</b>
+        <span class="note" id="syncCount"></span>
+      </div>
+      <div class="acc-links">
+        <a class="btn" href="/index.html?view=mine" data-ar="تصاميمي" data-en="My designs">تصاميمي</a>
+        <a class="btn" href="/index.html?view=fav" data-ar="المفضلة" data-en="Favourites">المفضلة</a>
+        <button type="button" class="btn" id="syncNow" data-ar="زامن الآن" data-en="Sync now">زامن الآن</button>
+      </div>
+      <p class="note" data-ar="الصور اللي بترفعها جوّا التصميم ما بتنحفظ بالحساب، بتضل على الجهاز وقت التعديل بس." data-en="Photos you add inside a design aren't stored in your account.">الصور اللي بترفعها جوّا التصميم ما بتنحفظ بالحساب، بتضل على الجهاز وقت التعديل بس.</p>
+    </section>
+  </div>
+</main>
+<script type="module" src="/account-page.js"></script>
+</body>
+</html>

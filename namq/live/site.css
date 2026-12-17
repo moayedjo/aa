@@ -166,3 +166,38 @@ body:not(.store) .top{position:static}
 
 /* عند تفعيل الدفع تختفي إشارات النسخة التجريبية */
 .pay-on .beta{display:none!important}
+
+/* ---------- الحساب ---------- */
+.acct{position:relative;display:inline-flex}
+.avatar{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:0;background:var(--pri-soft);color:var(--pri);font-weight:700;font-size:17px;cursor:pointer;flex:0 0 auto}
+.avatar.big{width:64px;height:64px;font-size:28px;cursor:default}
+.acct-in{font-size:14px}
+.acct-menu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:40;width:270px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.12);padding:12px;display:flex;flex-direction:column;gap:2px}
+.acct-head{display:flex;flex-direction:column;gap:2px;padding:4px 6px 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.acct-head .note{margin:0;word-break:break-all}
+.acct-menu a[role=menuitem],.acct-menu button[role=menuitem]{display:block;text-align:start;padding:9px 8px;border-radius:10px;text-decoration:none;background:none;border:0;cursor:pointer;font-size:15px}
+.acct-menu a[role=menuitem]:hover,.acct-menu button[role=menuitem]:hover{background:var(--soft)}
+.acct-menu .acct-out{color:var(--pri)}
+.acct-up{margin:0 0 8px;font-size:14px;min-height:40px}
+.badge{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--mute)}
+.badge.pro{background:#FFF1D6;color:#7a5200}
+.acc{max-width:900px}
+.acc-guest .acc-why{padding-inline-start:20px;margin:10px 0 14px;line-height:1.9}
+.acc-grid{display:grid;gap:14px;margin-top:6px}
+.acc-tabs{display:flex;gap:6px;overflow-x:auto}
+.acc-tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.acc-tabs button[aria-pressed=true]{background:var(--pri-soft);border-color:var(--pri);color:var(--pri);font-weight:700}
+.acc-grid .card{margin-top:0}
+.acc-id{display:flex;align-items:center;gap:14px}
+.acc-id b{font-size:18px}
+.acc-id .note{margin:0}
+.acc-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:16px 0;align-items:center}
+.acc-dl dt{color:var(--mute);font-size:14px}
+.acc-dl dd{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.acc-dl code{font-size:12px;background:var(--soft);border-radius:8px;padding:3px 8px;word-break:break-all}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:13px}
+.acc-sync{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:10px 0}
+.acc-cloud{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--soft);font-size:26px}
+.acc-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+@media(min-width:760px){.acc-grid{grid-template-columns:220px 1fr;align-items:start}.acc-tabs{flex-direction:column}.acc-tabs button{text-align:start;border-radius:12px}}
+.sidenav a.in .ic{color:var(--pri)}
