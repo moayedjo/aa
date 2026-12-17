@@ -21,7 +21,7 @@ const TEMPLATES={
 /* ربط المنتج: كل منتج تجريبي يفتح نسخة من القالب التجريبي بنصوصه وعناصره */
 const P=new URLSearchParams(location.search), SLUG=P.get("p")||"";
 /* قالب من أداة الإعداد: يُقرأ من هذا المتصفح (localStorage + IndexedDB) */
-const TPLID=P.get("tpl")||"",ADMIN=P.get("admin")==="1";let CUSTOM=null,bgImg=null;
+const TPLID=P.get("tpl")||"",ADMIN=P.get("admin")==="1"&&(()=>{try{return localStorage.getItem("namq-owner")==="1145738b-0554-4b65-8569-876118dbab79"}catch(e){return false}})();let CUSTOM=null,bgImg=null;
 const fget=k=>new Promise(r=>{try{const q=indexedDB.open("namq",1);q.onupgradeneeded=()=>q.result.createObjectStore("f");q.onerror=()=>r(null);
   q.onsuccess=()=>{const g=q.result.transaction("f").objectStore("f").get(k);g.onsuccess=()=>r(g.result||null);g.onerror=()=>r(null)}}catch(e){r(null)}});
 async function loadCustom(){if(!TPLID)return;try{const t=JSON.parse(localStorage.getItem("namq-tpls")||"[]").find(x=>x.id===TPLID);if(!t)return;
@@ -240,6 +240,7 @@ async function deliver(blob,name){const msg=$("resMsg"),img=$("resImg");$("res")
   catch(e){msg.textContent="تعذّر التنزيل في هذا المتصفح."}}
 function payGate(){const P=window.NAMQ_PAY;if(!P||ADMIN||P.unlocked(SLUG))return true;const msg=$("resMsg");$("res").classList.add("on");$("resImg").hidden=true;
   if(!SLUG){msg.textContent="اختر قالبًا من صفحة القوالب لشرائه وتنزيله.";return false}
+  if(window.NAMQ_FREE){save();msg.textContent="هذا القالب مجاني لأعضاء نمق. جارٍ فتح صفحة الدخول أو إنشاء حساب مجاني…";import("/js/namq-auth.js").then(m=>m.login(location.pathname+location.search)).catch(()=>{msg.textContent="تعذّر فتح صفحة الدخول الآن. أعد المحاولة بعد قليل."});return false}
   save();msg.textContent="جارٍ تحويلك إلى صفحة الدفع…";P.buy(SLUG).catch(()=>{msg.textContent="تعذّر فتح صفحة الدفع الآن. أعد المحاولة بعد قليل، أو راسلنا على واتساب."});return false}
 async function doExport(kind){if(!payGate())return;const v=validate(),msg=$("resMsg");if(v){$("res").classList.add("on");$("resImg").hidden=true;msg.textContent=v;return}
   msg.textContent="جارٍ التجهيز…";$("res").classList.add("on");
@@ -286,7 +287,7 @@ window.NAMQ={ready:loadCustom().then(loadRemote).then(()=>setMode(CUSTOM?CUSTOM.
   const show=(n,p)=>{bar.textContent="";const a=document.createElement("b");a.textContent=String(n).replace(/(\d+×\d+)/g,"\u2066$1\u2069");const s=document.createElement("span");
     s.textContent=[p,mode==="video"?"متحرك":"ثابت","\u2066"+W+"×"+H+"\u2069"].filter(Boolean).join(" · ");bar.append(a,s);bar.hidden=false;S.pname=n;save();const h1=$("pageTitle");if(h1)h1.textContent=n};
   show(S.pname||SLUG.replace(/-/g," "),"");
-  try{const m=await import("/js/wix/catalog.js"),p=await m.fetchProductBySlug(SLUG);if(p&&p.name){show(p.name,p.price||"");sizes(m,p)}}catch(e){}})();
+  try{const m=await import("/js/wix/catalog.js"),p=await m.fetchProductBySlug(SLUG);if(p&&p.name){show(p.name,window.NAMQ_FREE?"مجاني مع حساب":(p.price||""));sizes(m,p)}}catch(e){}})();
 /* متوفر بمقاسات أخرى: منتجات بنفس اسم التصميم (قبل « — ») ومقاس مختلف */
 async function sizes(m,p){const base=s=>String(s).split(" — ")[0].trim(),sz=s=>(String(s).split(" — ")[1]||s).replace(/\s*\(تجريبي\)\s*/,"").trim().replace(/(\d+×\d+)/g,"\u2066$1\u2069");
   const r=await m.searchCatalog({limit:50,search:base(p.name)}).catch(()=>null);const sib=((r&&r.products)||[]).filter(x=>x.slug!==p.slug&&base(x.name)===base(p.name));const ph=$("sizesPh");if(!sib.length){if(ph)ph.remove();return}

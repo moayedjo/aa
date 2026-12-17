@@ -299,3 +299,5 @@
 - Catalog cache key bumped to namq-catalog-v2.
 
 - 2026-12-17 review: free templates now show a green «مجاني» price tag in the catalog (catalog-page.js info().free + .price.free).
+
+- 2026-12-17 review fixes: free template guests get a sign-in prompt instead of checkout; editor bar shows «مجاني مع حساب»; demo badges hidden (.tag.beta, editor tag/title); static/animated filter hidden while no animated templates exist; studio.html gated to owner member 1145738b…; editor ?admin=1 only for the owner (namq-owner set by studio, cleared on logout). Custom 404: Wix static hosting serves its own not-found page — no documented way to replace it.

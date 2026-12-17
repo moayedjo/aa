@@ -166,6 +166,7 @@ body:not(.store) .top{position:static}
 
 /* عند تفعيل الدفع تختفي إشارات النسخة التجريبية */
 .pay-on .beta{display:none!important}
+.tag.beta{display:none!important}
 
 /* ---------- الحساب ---------- */
 .acct{position:relative;display:inline-flex}

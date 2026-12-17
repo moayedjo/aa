@@ -64,6 +64,7 @@ export async function logout() {
     url = r.redirectSession.fullUrl || url;
   } catch (e) {}
   clearTokens();
+  try { localStorage.removeItem("namq-owner"); } catch (e) {}
   location.href = url;
 }
 

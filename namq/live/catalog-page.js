@@ -135,7 +135,7 @@ function render() {
   $("mine").hidden = state.view !== "mine";
   v.hidden = state.view === "mine";
   ["hero", "kitbanner", "steps", "subbanner"].forEach((id) => ($(id).hidden = !home));
-  document.querySelector(".filters").hidden = !browsing;
+  document.querySelector(".filters").hidden = !browsing || !(state.all || []).some((p) => info(p).video);
   $$("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.view === state.view)));
   $("cats").innerHTML = `<a class="chip" href="/index.html" aria-current="${!catSlug && browsing}">${t("home")}</a><a class="chip kitchip" href="/kit.html">✦ ${t("kit")}</a>` + state.cats.map((c) => `<a class="chip" href="/index.html?cat=${encodeURIComponent(c.slug)}" aria-current="${!!(state.cat && state.cat.id === c.id)}">${esc(catName(c))}</a>`).join("");
   const subs = state.cat ? metaOf(state.cat).subs : [];
