@@ -284,3 +284,5 @@
 - Fix: editor.html loaded Aref Ruqaa 400 only → bold names were synthetic. Now loads Amiri/Aref Ruqaa 400;700, Reem Kufi 400..700, Tajawal 400;500;700 (live + repo).
 - Purchase test: cart → Wix hosted checkout shows item + thumbnail + 24 AED; stops at "can't accept online payments" (no payment provider / plan yet). Not paid.
 - Open: unlock after payment trusts `?paid=1` in the URL (anyone can add it) — needs server-side check of the order before payments go on.
+
+- 2026-12-17: removed URL unlock (?paid=1 / ?sub=) from pay-config.js (live + repo). Server-side order check to be added at launch, per user.

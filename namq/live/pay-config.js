@@ -8,9 +8,9 @@ window.NAMQ_PAYMENTS_ON = false;
   var P = new URLSearchParams(location.search), p = P.get("p"), touched = false;
   try {
     /* العودة من صفحة الشكر في Wix: نفتح القالب أو الاشتراك على هذا الجهاز */
-    if (P.get("paid") === "1" && p) { localStorage.setItem("namq-paid-" + p, String(Date.now())); touched = true; }
-    var s = P.get("sub");
-    if (s === "m" || s === "y") { localStorage.setItem("namq-sub-until", String(Date.now() + (s === "y" ? 366 : 31) * 864e5)); touched = true; }
+    /* لا نفتح أي قالب من الرابط نفسه (?paid=1 أو ?sub=) لأن أي حد بيقدر يكتبها.
+       الفتح بعد الدفع لازم يمر بتحقق من الطلب عند Wix عبر دالة سيرفر (تُضاف عند الإطلاق). */
+    if (P.get("paid") || P.get("sub")) touched = true;
   } catch (e) {}
   if (touched && history.replaceState) { var x = new URL(location.href); x.searchParams.delete("paid"); x.searchParams.delete("sub"); history.replaceState(null, "", x); }
   var APP = "215238eb-22a5-4c36-9e7b-e7c08025e04e";
