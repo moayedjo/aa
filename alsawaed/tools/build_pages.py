@@ -87,6 +87,20 @@ def flag(code, name, cls="flag"):
     return f'<svg class="{cls}" viewBox="0 0 60 40" role="img" aria-label="علم {name}">{FLAGS[code]}</svg>'
 
 
+def footer_html():
+    links = "".join(f'<a href="/{o["slug"]}/">عاملات {o["name"]}</a>' for o in NATS)
+    return f'''<footer>
+  <div class="container foot">
+    <a href="/" class="foot-logo"><img src="/img/logo.webp" alt="السواعد" width="174" height="44" loading="lazy"></a>
+    <p class="foot-slogan">السواعد… <span>للثقة عنوان</span></p>
+    <nav class="foot-links" aria-label="روابط مفيدة">
+      {links}<a href="/guide/">دليل الاستقدام</a>
+    </nav>
+    <p>© <span id="year"></span> شركة السواعد لاستقدام العاملين والعاملات في المنازل – إربد، شارع وصفي التل</p>
+  </div>
+</footer>'''
+
+
 def page(n):
     url = f"{SITE}/{n['slug']}/"
     wa_msg = f"مرحبا، بدي أستفسر عن استقدام عاملة من {n['name']}"
@@ -278,16 +292,7 @@ def page(n):
 </section>
 </main>
 
-<footer>
-  <div class="container foot">
-    <a href="/" class="foot-logo"><img src="/img/logo.webp" alt="السواعد" width="174" height="44" loading="lazy"></a>
-    <p class="foot-slogan">السواعد… <span>للثقة عنوان</span></p>
-    <nav class="foot-links" aria-label="الجنسيات">
-      {"".join(f'<a href="/{o["slug"]}/">عاملات {o["name"]}</a>' for o in NATS)}
-    </nav>
-    <p>© <span id="year"></span> شركة السواعد لاستقدام العاملين والعاملات في المنازل – إربد، شارع وصفي التل</p>
-  </div>
-</footer>
+{footer_html()}
 
 <a class="wa-float" data-wa="{wa_msg}" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
   <svg><use href="#i-wa"/></svg><span class="wa-tip">راسلينا على واتساب</span>
