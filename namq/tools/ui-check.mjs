@@ -33,17 +33,15 @@ const rails = await page.$$eval("section.sec", (s) => s.map((x) => x.querySelect
 ok("الرئيسية تعرض كل القوالب (شبكة عند قلة القوالب، صفوف أفقية عند كثرتها)", rails.reduce((n, r) => n + +r.split(":")[1], 0) >= 5, rails.join(" | "));
 ok("معاينة لكل قالب (صورة القالب أو رسم)", await page.$$eval(".grid .tile:not(.sk)", (ts) => ts.length >= 5 && ts.every((t) => { const c = t.querySelector("canvas[data-t]"), i = t.querySelector("img"); return (c && c.dataset.done === "1") || (i && i.complete && i.naturalWidth > 0); })));
 const t0 = await page.$eval(".tile", (t) => [t.querySelector(".name").textContent.trim(), t.querySelector(".size").textContent.trim(), t.querySelector(".price").textContent.trim(), t.querySelector(".kind").textContent]);
-ok("البطاقة: اسم مختصر + مقاس + سعر + نوع", /\d+×\d+/.test(t0[1]) && /د\.إ/.test(t0[2]) && !t0[0].includes("تجريبي"), t0.join(" | "));
+ok("البطاقة: اسم مختصر + مقاس + سعر + نوع", /\d+×\d+/.test(t0[1]) && /^(\$\d|مجاني)/.test(t0[2]) && !t0[0].includes("تجريبي"), t0.join(" | "));
 ok("لا تمرير أفقي للصفحة", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 await page.screenshot({ path: path.join(out, "ui-home.png"), fullPage: true });
 
-await page.click('.seg [data-kind="متحرك"]'); await page.waitForTimeout(300);
-ok("تصفية «متحرك»: قوالبه فقط أو رسالة واضحة", await page.$$eval(".tile .kind", (k) => k.every((x) => x.textContent === "متحرك")) && ((await page.$$(".tile .kind")).length >= 1 || /لا توجد|قريبًا/.test(await page.textContent("#view"))), await page.textContent("#view").then((t) => t.slice(0, 120)));
-await page.click('.seg [data-kind="ثابت"]'); await page.waitForTimeout(300);
-ok("تصفية «ثابت»", await page.$$eval(".tile .kind", (k) => k.length >= 4 && k.every((x) => x.textContent === "ثابت")));
-await page.click('.seg [data-kind=""]');
+ok("تصفية ثابت/متحرك مخفية ما دام لا يوجد قالب متحرك", (await page.locator('.seg [data-kind="متحرك"]').isHidden()) && await page.$$eval(".tile .kind", (k) => k.length >= 4 && k.every((x) => x.textContent === "ثابت")));
+ok("نص حقل البحث يتسع على الجوال", await page.$eval("#q", (q) => { const c = document.createElement("canvas").getContext("2d"), s = getComputedStyle(q); c.font = s.fontSize + " " + s.fontFamily; return c.measureText(q.placeholder).width <= q.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); }));
+ok("مقاس القالب غير مقصوص على الجوال", await page.$$eval(".tile .size", (z) => z.every((x) => x.scrollWidth <= x.clientWidth + 1)));
 await page.fill("#q", "زفاف"); await page.waitForTimeout(2500);
-ok("البحث «زفاف»", (await page.$$(".grid .tile")).length === 1 && (await page.textContent(".sechead h2")) === "نتائج البحث");
+ok("البحث «زفاف»", (await page.$$(".grid .tile")).length >= 5 && (await page.textContent(".sechead h2")) === "نتائج البحث");
 await page.fill("#q", "زززز"); await page.waitForTimeout(2500);
 ok("بحث بلا نتائج يعرض رسالة واضحة", (await page.textContent(".empty")).includes("لا توجد نتائج"));
 
@@ -58,7 +56,7 @@ for (const [name, href] of cats.slice(1)) {
     const a = (await page.$$(".grid .tile")).length;
     await page.click('#subs [data-sub="خطوبة"]'); await page.waitForTimeout(2500);
     const b = await page.textContent(".grid");
-    ok("القسم الفرعي «زفاف» يعرض قالبه و«خطوبة» فارغ برسالة", a === 1 && b.includes("خطوبة"), `زفاف=${a}`);
+    ok("القسمان الفرعيان «زفاف» و«خطوبة» فيهما قوالب", a >= 1 && b.includes("خطوبة"), `زفاف=${a}`);
     await page.screenshot({ path: path.join(out, "ui-category.png"), fullPage: true });
   }
 }
@@ -75,7 +73,7 @@ await page.click('.tabs [data-view="all"]');
 const href = await page.$eval(".tile .name a", (a) => a.getAttribute("href"));
 await page.goto(B + href, { waitUntil: "networkidle" });
 await page.waitForFunction(() => window.NAMQ); await page.evaluate(() => window.NAMQ.ready); await page.waitForTimeout(2500);
-ok("فتح القالب من البطاقة يعرض اسمه وسعره", /AED/.test(await page.textContent("#prod")), (await page.textContent("#prod")).slice(0, 60));
+ok("فتح القالب من البطاقة يعرض اسمه وسعره", /\$|مجاني/.test(await page.textContent("#prod")), (await page.textContent("#prod")).slice(0, 60));
 await page.locator("#fields textarea").first().fill("اختبار"); await page.waitForTimeout(200);
 await page.goto(B + "/index.html", { waitUntil: "networkidle" }); await page.click('.tabs [data-view="mine"]');
 ok("المسودة تظهر في تصاميمي", (await page.textContent("#drafts")).includes("متابعة"), (await page.textContent("#drafts")).trim());
@@ -86,15 +84,17 @@ await page.click("#sheet .sheet-head [data-close]");
 ok("إغلاق النافذة", await page.isHidden("#sheet"));
 await page.click("#lang"); await page.waitForTimeout(400);
 const en = await page.evaluate(() => [document.documentElement.dir, document.querySelector("#view .catcard b").textContent, document.querySelector(".tabs [data-view=all] [data-i]").textContent.trim(), document.querySelector(".tile .price").textContent, document.querySelector(".tile .name").textContent.trim()]);
-ok("الواجهة الإنجليزية: LTR والأقسام والأزرار بالإنجليزية والقوالب عربية", en[0] === "ltr" && en[1] === "Weddings & Occasions" && en[2] === "Templates" && en[3].startsWith("AED") && /[\u0600-\u06FF]/.test(en[4]), en.join(" | "));
+ok("الواجهة الإنجليزية: LTR والأقسام والأزرار بالإنجليزية والقوالب عربية", en[0] === "ltr" && en[1] === "Weddings & Occasions" && en[2] === "Templates" && /^(\$|Free)/.test(en[3]) && /[\u0600-\u06FF]/.test(en[4]), en.join(" | "));
 await page.screenshot({ path: path.join(out, "ui-home-en.png") });
 await page.reload({ waitUntil: "networkidle" });
 ok("اللغة تُحفظ بعد إعادة التحميل", (await page.evaluate(() => document.documentElement.lang)) === "en");
-await page.click("#lang"); await page.waitForTimeout(300);
+await page.goto(B + "/plans.html", { waitUntil: "networkidle" });
+ok("الإنجليزية تنتقل من الرئيسية لباقي الصفحات", (await page.evaluate(() => document.documentElement.lang)) === "en" && !/[\u0600-\u06FF]/.test(await page.innerText("main")));
+await page.click("[data-lang-toggle]"); await page.waitForTimeout(1500); await page.goto(B + "/index.html", { waitUntil: "networkidle" });
 ok("العودة للعربية", (await page.evaluate(() => document.documentElement.dir)) === "rtl");
 await page.goto(B + "/plans.html", { waitUntil: "networkidle" }); await page.waitForTimeout(2500);
 await page.screenshot({ path: path.join(out, "ui-plans.png"), fullPage: true });
-ok("صفحة الاشتراك: باقتان", (await page.$$(".plan")).length === 2);
+ok("صفحة الاشتراك: ثلاث باقات", (await page.$$(".plan")).length === 3);
 const wide = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 await wide.goto(B + "/index.html", { waitUntil: "networkidle" }); await wide.waitForTimeout(2500);
 await wide.screenshot({ path: path.join(out, "ui-home-desktop.png") });

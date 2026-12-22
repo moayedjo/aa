@@ -84,6 +84,7 @@ try {
   const pp = await ctx.newPage(); watch(pp, "plans");
   await pp.goto(base + "/plans.html", { waitUntil: "load" });
   await pp.waitForSelector(".plan", { timeout: 20000 }).catch(() => {});
+  await pp.waitForFunction(() => document.querySelectorAll(".plan").length === 3 && !/[؀-ۿ]/.test(document.querySelector("main").innerText), null, { timeout: 8000 }).catch(() => {});
   const pe = await pp.evaluate(() => document.querySelector("main").innerText);
   ok("الاشتراك بالإنجليزية", /Subscription/.test(pe) && /99\.99/.test(pe) && /per year/.test(pe) && /Yearly plan/.test(pe) && !/[؀-ۿ]/.test(pe), pe.replace(/\s+/g, " ").slice(0, 160));
   await pp.screenshot({ path: path.join(OUT, "plans-" + mode + "-en.png") });

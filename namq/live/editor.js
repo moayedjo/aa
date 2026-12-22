@@ -295,7 +295,7 @@ window.NAMQ={ready:loadCustom().then(loadRemote).then(()=>setMode(CUSTOM?CUSTOM.
   const show=(n,p)=>{bar.textContent="";const a=document.createElement("b");a.textContent=String(n).replace(/(\d+×\d+)/g,"\u2066$1\u2069");const s=document.createElement("span");
     s.textContent=[p,mode==="video"?"متحرك":"ثابت","\u2066"+W+"×"+H+"\u2069"].filter(Boolean).join(" · ");bar.append(a,s);bar.hidden=false;S.pname=n;save();const h1=$("pageTitle");if(h1)h1.textContent=n};
   show(S.pname||SLUG.replace(/-/g," "),"");
-  try{const m=await import("/js/wix/catalog.js"),p=await m.fetchProductBySlug(SLUG);if(p&&p.name){show(p.name,window.NAMQ_FREE?"مجاني مع حساب":(p.price||""));sizes(m,p)}}catch(e){}})();
+  try{const m=await import("/js/wix/catalog.js"),p=await m.fetchProductBySlug(SLUG);if(p&&p.name){show(p.name,window.NAMQ_FREE?(window.NamqI18n?window.NamqI18n.t("مجاني مع حساب"):"مجاني مع حساب"):(p.price||""));sizes(m,p)}}catch(e){}})();
 /* متوفر بمقاسات أخرى: منتجات بنفس اسم التصميم (قبل « — ») ومقاس مختلف */
 async function sizes(m,p){const base=s=>String(s).split(" — ")[0].trim(),sz=s=>(String(s).split(" — ")[1]||s).replace(/\s*\(تجريبي\)\s*/,"").trim().replace(/(\d+×\d+)/g,"\u2066$1\u2069");
   const r=await m.searchCatalog({limit:50,search:base(p.name)}).catch(()=>null);const sib=((r&&r.products)||[]).filter(x=>x.slug!==p.slug&&base(x.name)===base(p.name));const ph=$("sizesPh");if(!sib.length){if(ph)ph.remove();return}

@@ -3,13 +3,13 @@
    التصاميم نفسها (اللوحة canvas وحقول الإدخال) تبقى عربية دائمًا. أي عنصر عليه data-notr يُترك كما هو. */
 (function () {
   var KEY = "namq-lang", L = "ar";
-  try { L = localStorage.getItem(KEY) === "en" ? "en" : "ar"; } catch (e) { /* الافتراضي عربي */ }
+  try { L = /en/.test(localStorage.getItem(KEY)) ? "en" : "ar"; } catch (e) { /* الافتراضي عربي */ }
   var de = document.documentElement;
   if (L === "en") { de.lang = "en"; de.dir = "ltr"; }
 
   var D = {
     /* عام */
-    "‹ نمق": "‹ Namq", "تصاميم جاهزة، بلمستك": "Ready designs, your touch", "نموذج تجريبي": "Demo", "نسخة تجريبية": "Demo",
+    "‹ نمق": "‹ Namq", "تصاميم جاهزة، بلمستك": "Ready designs, your touch", "نموذج تجريبي": "Demo", "مجاني مع حساب": "Free with an account", "نسخة تجريبية": "Demo",
     "جارٍ التحميل…": "Loading…", "تراجع": "Undo", "تشغيل": "Play", "إيقاف": "Pause", "+ نص": "+ Text", "تصدير": "Export", "التصدير": "Export",
     "نوع القالب": "Template type", "ثابت": "Static", "متحرك": "Animated", "معاينة التصميم": "Design preview", "الملف المصدَّر": "Exported file",
     "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6",

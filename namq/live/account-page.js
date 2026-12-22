@@ -66,6 +66,21 @@ async function plan() {
   }
 }
 
+/* القوالب المشتراة: فقط ما أكّد Wix دفعه عند فتحه */
+async function purchases() {
+  const list = window.NAMQ_PAY && window.NAMQ_PAY.list ? window.NAMQ_PAY.list().filter((b) => b.ok) : [];
+  const slugs = [...new Set(list.map((b) => b.s))];
+  if (!slugs.length) return;
+  const cat = await import("/js/wix/catalog.js").catch(() => null);
+  const items = await Promise.all(slugs.map(async (s) => {
+    const kit = s === window.NAMQ_PAY.KIT; let name = "";
+    if (kit) name = T("تنسيق حفلات", "Event kits"); else { try { name = (await cat.fetchProductBySlug(s)).name; } catch (e) {} }
+    const a = document.createElement("a"); a.className = "btn"; a.textContent = name || s.replace(/-/g, " ");
+    a.href = kit ? "/kit.html" : "/editor.html?mode=static&p=" + encodeURIComponent(s); return a;
+  }));
+  $("buysBox").replaceChildren(...items); $("buysBox").hidden = false; $("buysNote").hidden = true;
+}
+
 async function member() {
   let m;
   try { m = await me(); } catch (e) {
@@ -83,7 +98,7 @@ async function member() {
   $("doLogout").onclick = () => logout();
   tabs();
   plan();
-  const run = async () => { $("syncState").textContent = T("جارٍ المزامنة…", "Syncing…"); try { await syncAll(); paintSync(true); } catch (e) { paintSync(false); } };
+  const run = async () => { $("syncState").textContent = T("جارٍ المزامنة…", "Syncing…"); try { await syncAll(); paintSync(true); purchases(); } catch (e) { paintSync(false); } };
   $("syncNow").onclick = run;
   run();
 }

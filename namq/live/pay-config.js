@@ -77,7 +77,7 @@ window.NAMQ_PAYMENTS_ON = false;
   }
 
   window.NAMQ_PAY = {
-    on: on, returned: returned, KIT: KIT, activePlan: activePlan,
+    on: on, returned: returned, KIT: KIT, activePlan: activePlan, list: buys,
     unlocked: function (slug) { return !on || !!ok[slug]; },
     check: check,
     /* بعد الرجوع من الدفع: قد يتأخر تسجيل الطلب ثواني */

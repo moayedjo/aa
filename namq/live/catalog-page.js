@@ -31,7 +31,8 @@ const T = {
     sheetTitle: "Start your design — pick an occasion", aed: "AED", video: "Animated", static: "Static", h1: "Namq — ready Arabic design templates",
     kit: "Event kits", kitTitle: "Event kits — every design for your event, at once", kitText: "Enter your event details once and download a full set: invitations named from your Excel guest list, stories, an A5 print card, a welcome sign, table numbers and favor stickers.", oWed: "Wedding", oEng: "Engagement", oBday: "Birthday", oBaby: "New baby" },
 };
-let lang = store.get("namq-lang", "ar") === "en" ? "en" : "ar";
+/* نص عادي بلا علامات اقتباس: نفس الصيغة التي تقرأها i18n.js في باقي الصفحات */
+let lang = "ar"; try { if (/en/.test(localStorage.getItem("namq-lang"))) lang = "en"; } catch (e) {}
 const t = (k, ...a) => { const v = T[lang][k]; return typeof v === "function" ? v(...a) : v; };
 
 /* الأقسام: ألوان البطاقة، الأقسام الفرعية، والاسم الإنجليزي. تُعرَّف بكلمة مميزة في اسم القسم في المتجر. */
@@ -128,7 +129,7 @@ function applyLang() {
   h.lang = lang; h.dir = lang === "en" ? "ltr" : "rtl";
   $$("[data-i]").forEach((e) => { const v = T[lang][e.dataset.i]; if (typeof v === "string") e.textContent = v; });
   $$("[data-i-aria]").forEach((e) => e.setAttribute("aria-label", T[lang][e.dataset.iAria]));
-  $("q").placeholder = t("search"); $("q").setAttribute("aria-label", t("search"));
+  $("q").placeholder = matchMedia("(max-width:520px)").matches ? (lang === "en" ? "Search…" : "بحث…") : t("search"); $("q").setAttribute("aria-label", t("search"));
   const b = $("lang"); b.textContent = lang === "en" ? "عربي" : "EN"; b.setAttribute("aria-label", lang === "en" ? "العربية" : "English");
 }
 function render() {
@@ -260,6 +261,6 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("[data-focus-search]")) { state.view = "all"; render(); scrollTo(0, 0); $("q").focus(); }
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
-$("lang").addEventListener("click", () => { lang = lang === "en" ? "ar" : "en"; store.set("namq-lang", lang); applyLang(); render(); });
+$("lang").addEventListener("click", () => { lang = lang === "en" ? "ar" : "en"; try { localStorage.setItem("namq-lang", lang); } catch (e) {} applyLang(); render(); });
 applyLang();
 load();
