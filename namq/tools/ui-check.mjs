@@ -31,7 +31,8 @@ ok("الرئيسية: 5 أقسام + الكل", cats.length === 6, cats.map((c) 
 ok("بطاقات الأقسام مع الأقسام الفرعية", (await page.$$("#view .catcard")).length === 5 && (await page.textContent("#view .catcard")).includes("·"));
 const rails = await page.$$eval("section.sec", (s) => s.map((x) => x.querySelector("h2").textContent + ":" + x.querySelectorAll(".tile").length));
 ok("الرئيسية تعرض كل القوالب (شبكة عند قلة القوالب، صفوف أفقية عند كثرتها)", rails.reduce((n, r) => n + +r.split(":")[1], 0) >= 5, rails.join(" | "));
-ok("معاينة لكل قالب (صورة القالب أو رسم)", await page.$$eval(".grid .tile:not(.sk)", (ts) => ts.length >= 5 && ts.every((t) => { const c = t.querySelector("canvas[data-t]"), i = t.querySelector("img"); return (c && c.dataset.done === "1") || (i && i.complete && i.naturalWidth > 0); })));
+/* الصور تُحمَّل عند الاقتراب منها: نفحص الظاهر، ثم نتأكد أن لكل بطاقة رابط صورة */
+ok("معاينة لكل قالب (صورة القالب أو رسم)", await page.$$eval(".tile:not(.sk)", (ts) => ts.length >= 5 && ts.every((t) => t.querySelector("img[src],canvas")) && ts.filter((t) => { const r = t.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0; }).every((t) => { const c = t.querySelector("canvas[data-t]"), i = t.querySelector("img"); return (c && c.dataset.done === "1") || (i && i.complete && i.naturalWidth > 0); })));
 const t0 = await page.$eval(".tile", (t) => [t.querySelector(".name").textContent.trim(), t.querySelector(".size").textContent.trim(), t.querySelector(".price").textContent.trim(), t.querySelector(".kind").textContent]);
 ok("البطاقة: اسم مختصر + مقاس + سعر + نوع", /\d+×\d+/.test(t0[1]) && /^(\$\d|مجاني)/.test(t0[2]) && !t0[0].includes("تجريبي"), t0.join(" | "));
 ok("لا تمرير أفقي للصفحة", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));

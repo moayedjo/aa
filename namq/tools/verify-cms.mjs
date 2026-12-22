@@ -46,15 +46,8 @@ try {
   // أداة الإعداد: بطاقة النشر
   const sp = await ctx.newPage(); sp.on("pageerror", e => errs.push("studio: " + e.message + " @ " + (e.stack||"").split("\n").slice(1,3).join(" ")));
   await sp.goto(base + "/studio.html", { waitUntil: "load" });
-  await sp.click("#new").catch(() => {});
-  await sp.waitForFunction(() => document.querySelectorAll("#pubProd option").length >= 5, null, { timeout: 15000 });
-  const n = await sp.locator("#pubProd option").count();
-  ok("قائمة المنتجات في بطاقة النشر", n >= 5, n + " خيار");
-  await sp.waitForFunction(() => !/جارٍ/.test(document.getElementById("pubList").textContent), null, { timeout: 15000 });
-  const lt = await sp.locator("#pubList").innerText();
-  ok("قائمة المنشور تعرض قوالب CMS", lt.trim().length > 20, lt.slice(0, 80));
-  await sp.selectOption("#pubProd", slug);
-  ok("الرابط المختصر يظهر", (await sp.locator("#pubSlug").innerText()) === slug);
+  await sp.waitForFunction(() => !document.getElementById("gate").hidden, null, { timeout: 15000 });
+  ok("أداة الإعداد مقفلة على الزوار", (await sp.locator("#work").isHidden()) && (await sp.evaluate(() => document.body.classList.contains("locked"))));
   ok("لا أخطاء جافاسكربت", errs.length === 0, errs.join(" | "));
 } finally { await b.close(); srv && srv.close(); }
 fs.writeFileSync(path.join(OUT, "verify-cms-" + mode + ".json"), JSON.stringify(res, null, 1));
