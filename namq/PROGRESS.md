@@ -301,3 +301,10 @@
 - 2026-12-17 review: free templates now show a green «مجاني» price tag in the catalog (catalog-page.js info().free + .price.free).
 
 - 2026-12-17 review fixes: free template guests get a sign-in prompt instead of checkout; editor bar shows «مجاني مع حساب»; demo badges hidden (.tag.beta, editor tag/title); static/animated filter hidden while no animated templates exist; studio.html gated to owner member 1145738b…; editor ?admin=1 only for the owner (namq-owner set by studio, cleared on logout). Custom 404: Wix static hosting serves its own not-found page — no documented way to replace it.
+
+## 2026-12-22 · لوحة الإدارة والتحقق من الدفع
+- **لوحة الإدارة**: `admin/panel.src.html` + `admin/build.py` → `admin/panel.html`. صفحة خاصة على claude.ai تعمل بموصل Wix لصاحب المتجر (بلا مفاتيح ولا خادم). الأقسام: الزيارات، إضافة قالب (رفع خلفية ← ترتيب تلقائي ← نشر بزر واحد)، القوالب (سعر/إظهار/إخفاء)، المشتركون، الطلبات. الاختبار: `tools/verify-panel.mjs <bg.jpg>`.
+- **الدفع**: `live/pay-config.js` يحفظ رقم عملية الدفع ويسأل Wix عنها قبل فتح التنزيل؛ الاشتراك يُتحقق منه من حساب العضو ويلزم تسجيل الدخول. العلامات القديمة في المتصفح لم تعد تفتح شيئًا. الاختبار: `tools/verify-pay.mjs`.
+- **تنسيق حفلات**: منتج `namq-party-kit` بسعر 49$ (لا يظهر بين القوالب)، والاشتراك لا يشمله.
+- المفتاح `NAMQ_PAYMENTS_ON=false` باقٍ حتى: ترقية Wix + ربط Stripe + شراء حقيقي تجريبي.
+- حدّ معروف: القفل يعمل داخل المتصفح؛ ملفات القوالب نفسها مقروءة للعامة.

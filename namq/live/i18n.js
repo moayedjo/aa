@@ -41,7 +41,7 @@
     "كل القوالب، يتجدد شهريًا.": "Every template, renews monthly.", "كل القوالب، يتجدد سنويًا.": "Every template, renews yearly.",
     "الخطة المجانية": "Free plan", "ابدأ مجانًا: قوالب مختارة من كل قسم، مع حساب يحفظ تصاميمك.": "Start free: selected templates from every category, with an account that saves your designs.",
     "١٠ قوالب مجانية مختارة من كل الأقسام": "10 free templates picked from every category", "حفظ تصاميمك ومفضلتك على حسابك": "Your designs and favorites saved to your account", "شراء أي قالب لحاله وقت ما بدك": "Buy any single template whenever you like",
-    "مجانًا": "Free", "ابدأ مجانًا": "Start free", "مفعّلة على حسابك": "Active on your account", "مقارنة بالشهري": "compared with monthly",
+    "مجانًا": "Free", "ابدأ مجانًا": "Start free", "مفعّلة على حسابك": "Active on your account", "مقارنة بالشهري": "compared with monthly", "وفّر 17%": "Save 17%",
     /* التحقق من الدفع */
     "نتحقق من مشترياتك…": "Checking your purchases…", "نتحقق من الدفع…": "Confirming your payment…", "جارٍ تحويلك إلى صفحة الدفع…": "Taking you to checkout…",
     "تعذّر التحقق من مشترياتك الآن. تأكد من الاتصال وأعد المحاولة.": "We couldn't check your purchases right now. Check your connection and try again.",
