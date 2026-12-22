@@ -447,8 +447,27 @@ $("gsample").onclick = () => {
 /* ---------- تجهيز المجموعة ---------- */
 let busy = false, urls = [], shareable = [];
 $("files").addEventListener("click", async (e) => { const b = e.target.closest("[data-share]"); if (!b) return; try { await navigator.share({ files: [shareable[+b.dataset.share]], title: "نمق" }); } catch (err) { /* أُلغيت المشاركة */ } });
+/* الدفع: المجموعة منتج واحد في المتجر، ونتحقق من شرائها من Wix قبل التجهيز */
+const PAY = window.NAMQ_PAY;
+const paySay = (s) => { $("out").hidden = false; $("prog").hidden = true; $("outMsg").textContent = s; };
+async function kitGate() {
+  if (!PAY || PAY.unlocked(PAY.KIT)) return true;
+  $("out").scrollIntoView({ behavior: "smooth", block: "start" });
+  paySay("نتحقق من مشترياتك…");
+  try { if (await PAY.check(PAY.KIT)) return true; } catch (e) { paySay("تعذّر التحقق من مشترياتك الآن. تأكد من الاتصال وأعد المحاولة."); return false; }
+  save(); paySay("جارٍ تحويلك إلى صفحة الدفع…");
+  try { await PAY.buy(PAY.KIT); } catch (e) { paySay("تعذّر فتح صفحة الدفع الآن. أعد المحاولة بعد قليل، أو راسلنا على واتساب."); }
+  return false;
+}
+if (PAY && PAY.on) (async () => {
+  const back = PAY.returned === "paid";
+  if (back) paySay("نتحقق من الدفع…");
+  let r = false; try { r = await (back ? PAY.confirm(PAY.KIT) : PAY.check(PAY.KIT)); } catch (e) { /* يُعاد عند الضغط */ }
+  if (back) paySay(r ? "تم الدفع. اضغط «جهّز المجموعة ونزّلها»." : "لم يصلنا تأكيد الدفع بعد. إذا اكتمل الدفع، حدّث الصفحة بعد دقيقة أو راسلنا على واتساب.");
+})();
 $("build").onclick = async () => {
   if (busy) return; busy = true; $("build").disabled = true;
+  if (!(await kitGate())) { busy = false; updateGo(); return; }
   const out = $("out"), msg = $("outMsg"), bar = $("prog"), fill = bar.firstElementChild, list = $("files");
   out.hidden = false; bar.hidden = false; list.innerHTML = ""; urls.forEach(URL.revokeObjectURL); urls = [];
   out.scrollIntoView({ behavior: "smooth", block: "start" });

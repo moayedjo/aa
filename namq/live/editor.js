@@ -162,8 +162,8 @@ function build(){const F=$("fields");F.innerHTML="";
     d.innerHTML=h;F.appendChild(d);const ta=d.querySelector("textarea");if(ta)ta.value=e.text}
   const pb=$("prod");if(pb&&S.pname){pb.hidden=false}
   $("xMp4").hidden=mode!=="video";$("play").hidden=mode!=="video";$("addText").hidden=false;
-  const PY=window.NAMQ_PAY,locked=PY&&PY.on&&!ADMIN&&!PY.unlocked(SLUG);
-  $("expNote").textContent=(!PY||!PY.on?"التنزيل مجاني مؤقتًا في النسخة التجريبية. ":locked?"اضغط زر التنزيل لشراء القالب مرة واحدة، وبعد الدفع ترجع لنفس الصفحة بتصميمك وتنزّله. ":"القالب مفتوح لك على هذا الجهاز. ")+(mode==="video"?"فيديو MP4 بمدة القالب كاملة يُسجَّل في متصفحك (يستغرق نفس مدة الفيديو)، وصورة PNG وملف PDF من اللقطة الأساسية.":"المقاس النهائي \u2066"+W+"×"+H+"\u2069 بكسل: PNG للجوال والسوشيال، وPDF للمشاركة والطباعة المنزلية.");
+  const PY=window.NAMQ_PAY,locked=PY&&PY.on&&!PY.unlocked(SLUG);
+  $("expNote").textContent=(!PY||!PY.on?"التنزيل مجاني مؤقتًا في النسخة التجريبية. ":locked?"اضغط زر التنزيل لشراء القالب مرة واحدة، وبعد الدفع ترجع لنفس الصفحة بتصميمك وتنزّله. ":"القالب مفتوح لك. ")+(mode==="video"?"فيديو MP4 بمدة القالب كاملة يُسجَّل في متصفحك (يستغرق نفس مدة الفيديو)، وصورة PNG وملف PDF من اللقطة الأساسية.":"المقاس النهائي \u2066"+W+"×"+H+"\u2069 بكسل: PNG للجوال والسوشيال، وPDF للمشاركة والطباعة المنزلية.");
 }
 function select(id,keep){sel=id;if(!keep)S.fmtOpen=S.fmtOpen===id?id:null;document.querySelectorAll("[data-card]").forEach(c=>c.classList.toggle("sel",c.dataset.card===id));paint()}
 $("fields").addEventListener("input",ev=>{const t=ev.target,id=t.dataset.id;if(!id)return;const e=el(id),a=t.dataset.act;
@@ -238,11 +238,12 @@ async function deliver(blob,name){const msg=$("resMsg"),img=$("resImg");$("res")
   try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
     msg.textContent=`تم تجهيز ${name} (${kb} ك.ب). إذا لم يبدأ التنزيل هنا${blob.type==="image/png"?"، اضغط مطولًا على الصورة لحفظها.":"، فالمتصفح الحالي يمنع التنزيل من هذه الصفحة."}`}
   catch(e){msg.textContent="تعذّر التنزيل في هذا المتصفح."}}
-function payGate(){const P=window.NAMQ_PAY;if(!P||ADMIN||P.unlocked(SLUG))return true;const msg=$("resMsg");$("res").classList.add("on");$("resImg").hidden=true;
+async function payGate(){const P=window.NAMQ_PAY;if(!P||P.unlocked(SLUG))return true;const msg=$("resMsg");$("res").classList.add("on");$("resImg").hidden=true;
   if(!SLUG){msg.textContent="اختر قالبًا من صفحة القوالب لشرائه وتنزيله.";return false}
+  msg.textContent="نتحقق من مشترياتك…";try{if(await P.check(SLUG)){build();return true}}catch(e){msg.textContent="تعذّر التحقق من مشترياتك الآن. تأكد من الاتصال وأعد المحاولة.";return false}
   if(window.NAMQ_FREE){save();msg.textContent="هذا القالب مجاني لأعضاء نمق. جارٍ فتح صفحة الدخول أو إنشاء حساب مجاني…";import("/js/namq-auth.js").then(m=>m.login(location.pathname+location.search)).catch(()=>{msg.textContent="تعذّر فتح صفحة الدخول الآن. أعد المحاولة بعد قليل."});return false}
   save();msg.textContent="جارٍ تحويلك إلى صفحة الدفع…";P.buy(SLUG).catch(()=>{msg.textContent="تعذّر فتح صفحة الدفع الآن. أعد المحاولة بعد قليل، أو راسلنا على واتساب."});return false}
-async function doExport(kind){if(!payGate())return;const v=validate(),msg=$("resMsg");if(v){$("res").classList.add("on");$("resImg").hidden=true;msg.textContent=v;return}
+async function doExport(kind){if(!await payGate())return;const v=validate(),msg=$("resMsg");if(v){$("res").classList.add("on");$("resImg").hidden=true;msg.textContent=v;return}
   msg.textContent="جارٍ التجهيز…";$("res").classList.add("on");
   try{const b=kind==="png"?await exportPNG():await exportPDF();const d=new Date(),z=n=>String(n).padStart(2,"0");await deliver(b,`namq-${W}x${H}-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.${kind}`)}catch(e){msg.textContent="فشل التصدير: "+e.message+" — أعد المحاولة."}paint()}
 $("xPng").onclick=()=>doExport("png");$("xPdf").onclick=()=>doExport("pdf");
@@ -258,7 +259,7 @@ async function exportVideo(onp){const types=["video/mp4;codecs=avc1.42E01E","vid
   await new Promise(res=>{const f=()=>{const t=vid.currentTime;if(t+.3<last||t>=dur-.04||vid.ended){res();return}last=t;drawScene(x,{exp:true,t});onp&&onp(t/dur);requestAnimationFrame(f)};requestAnimationFrame(f)});
   drawScene(x,{exp:true,t:dur});await new Promise(r=>setTimeout(r,120));rec.stop();vid.pause();await stopped;
   return new Blob(chunks,{type:type.split(";")[0]})}
-$("xMp4").onclick=async()=>{if(!payGate())return;const v=validate(),msg=$("resMsg");$("res").classList.add("on");$("resImg").hidden=true;if(v){msg.textContent=v;return}
+$("xMp4").onclick=async()=>{if(!await payGate())return;const v=validate(),msg=$("resMsg");$("res").classList.add("on");$("resImg").hidden=true;if(v){msg.textContent=v;return}
   $("xMp4").disabled=true;msg.textContent="جارٍ تسجيل الفيديو…";
   try{const b=await exportVideo(p=>{msg.textContent="جارٍ تسجيل الفيديو… "+Math.round(p*100)+"٪"});const ext=b.type==="video/mp4"?"mp4":"webm",d=new Date(),z=n=>String(n).padStart(2,"0");
     await deliver(b,`namq-${W}x${H}-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.${ext}`);if(ext==="webm")msg.textContent+=" هذا المتصفح يسجّل بصيغة WebM؛ للحصول على MP4 استخدم سفاري أو كروم حديث."}
@@ -282,6 +283,13 @@ window.NAMQ={ready:loadCustom().then(loadRemote).then(()=>setMode(CUSTOM?CUSTOM.
   png:async()=>b64(await exportPNG()),pdf:async()=>b64(await exportPDF()),
   setImage(id,src){return new Promise(r=>{const im=new Image();im.onload=()=>{imgs[id]=im;build();paint();r()};im.src=src})},
   textFrame(t){const c=document.createElement("canvas");c.width=W;c.height=H;drawScene(c.getContext("2d"),{textOnly:true,exp:true,t});return c.toDataURL("image/png").split(",")[1]}};
+/* عند الفتح أو الرجوع من الدفع: نسأل Wix إذا القالب مدفوع */
+(async()=>{const P=window.NAMQ_PAY;if(!P||!P.on||!SLUG)return;await window.NAMQ.ready;const back=P.returned==="paid",msg=$("resMsg");
+  if(back){$("res").classList.add("on");$("resImg").hidden=true;msg.textContent="نتحقق من الدفع…";$("exportCard").scrollIntoView({block:"center"})}
+  let r=false,err=false;try{r=await(back?P.confirm(SLUG):P.check(SLUG))}catch(e){err=true}
+  if(r)build();if(!back)return;
+  if(r){const m=await import("/js/namq-auth.js").then(a=>a.isMember()).catch(()=>true);msg.textContent=m?"تم الدفع. القالب مفتوح لك، نزّل تصميمك الآن.":"تم الدفع. نزّل تصميمك الآن، وسجّل دخولك ليبقى القالب مفتوحًا لك على كل أجهزتك."}
+  else msg.textContent=err?"تعذّر التحقق من مشترياتك الآن. تأكد من الاتصال وأعد المحاولة.":"لم يصلنا تأكيد الدفع بعد. إذا اكتمل الدفع، حدّث الصفحة بعد دقيقة أو راسلنا على واتساب."})();
 /* ---------- ربط المنتج: الاسم والسعر من المتجر ---------- */
 (async()=>{const bar=$("prod");await window.NAMQ.ready;if(!bar||!SLUG)return;$("seg").hidden=true;
   const show=(n,p)=>{bar.textContent="";const a=document.createElement("b");a.textContent=String(n).replace(/(\d+×\d+)/g,"\u2066$1\u2069");const s=document.createElement("span");

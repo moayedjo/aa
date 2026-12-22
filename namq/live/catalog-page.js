@@ -1,4 +1,6 @@
-import { fetchCategories, searchCatalog } from "/js/wix/catalog.js";
+import { fetchCategories, searchCatalog as searchAll } from "/js/wix/catalog.js";
+/* «تنسيق حفلات» منتج للدفع فقط وله صفحته؛ لا يظهر بين القوالب */
+const searchCatalog = (o) => searchAll(o).then((r) => ({ ...r, products: (r.products || []).filter((p) => p.slug !== "namq-party-kit") }));
 
 const $ = (id) => document.getElementById(id);
 const $$ = (s) => document.querySelectorAll(s);

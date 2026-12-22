@@ -64,7 +64,7 @@ export async function logout() {
     url = r.redirectSession.fullUrl || url;
   } catch (e) {}
   clearTokens();
-  try { localStorage.removeItem("namq-owner"); } catch (e) {}
+  try { localStorage.removeItem("namq-owner"); localStorage.removeItem("namq-buys"); } catch (e) {} /* المشتريات محفوظة على الحساب، ولا تنتقل لمن يستخدم الجهاز بعده */
   location.href = url;
 }
 
@@ -94,7 +94,7 @@ const syncKeys = () => {
   const out = [];
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k && (k === "namq-favs" || (k.startsWith("namq-draft-") && !k.startsWith("namq-draft-tpl-")))) out.push(k);
+    if (k && (k === "namq-favs" || k === "namq-buys" || (k.startsWith("namq-draft-") && !k.startsWith("namq-draft-tpl-")))) out.push(k);
   }
   return out;
 };
@@ -130,6 +130,15 @@ export async function syncAll() {
       const u = Array.from(new Set([...a, ...b]));
       localStorage.setItem(k, JSON.stringify(u));
       if (!rv || u.length !== b.length) await push(k, JSON.stringify(u), Date.now());
+      continue;
+    }
+    if (k === "namq-buys") { /* عمليات الشراء تُجمع من كل الأجهزة؛ وكل واحدة يُعاد التحقق منها عند Wix */
+      const rd = (s) => { try { const a = JSON.parse(s || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+      const map = {}, b = rd(rv && rv.v);
+      [...b, ...rd(lv)].forEach((x) => { if (x && x.id && x.s) map[x.id + "|" + x.s] = { ...map[x.id + "|" + x.s], ...x }; });
+      const u = JSON.stringify(Object.values(map).sort((x, y) => x.t - y.t));
+      localStorage.setItem(k, u);
+      if (u !== JSON.stringify(b)) await push(k, u, Date.now());
       continue;
     }
     const lt = local[k] || (lv ? 1 : 0), rt = rv ? rv.t : 0;
