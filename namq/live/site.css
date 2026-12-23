@@ -62,6 +62,8 @@ h2{font-size:18px;margin:0}
 .tile .media{position:relative}
 .tile a.pic{position:relative;display:block;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--soft);text-decoration:none;box-shadow:0 1px 2px rgba(34,34,34,.06)}
 .tile a.pic img,.tile a.pic canvas{width:100%;height:100%;object-fit:cover;display:block}
+.tile a.pic.post::before{content:"";position:absolute;inset:-24px;background:var(--bg) center/cover;filter:blur(16px)}
+.tile a.pic.post img{position:relative;object-fit:contain}
 .tile .badge{position:absolute;top:8px;inset-inline-start:8px;z-index:1;font-size:12px;font-weight:700;background:rgba(255,255,255,.92);color:var(--ink);border-radius:999px;padding:2px 9px}
 .tile .badge.mov{background:var(--ink);color:#fff}
 .tile .price{position:absolute;bottom:8px;inset-inline-end:8px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.95);color:var(--ink);border-radius:999px;padding:3px 10px;white-space:nowrap;pointer-events:none}

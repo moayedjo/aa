@@ -107,13 +107,15 @@ function paintThumbs() {
 }
 
 /* صورة البطاقة بنسبة 9:16 مثل القالب (المتجر يعيدها مربعة فيُقص التصميم) */
-const tileImg = (u) => String(u).replace(/\/v1\/fill\/w_\d+,h_\d+/, "/v1/fill/w_540,h_960");
+const tileImg = (u, w = 540, h = 960) => String(u).replace(/\/v1\/fill\/w_\d+,h_\d+/, `/v1/fill/w_${w},h_${h}`);
+/* البوست والمربع يظهران كاملين داخل البطاقة فوق نسخة مموّهة من التصميم */
+const postH = (size) => { const m = /×(1350|1080)(?!\d)/.exec(size || ""); return m ? Number(m[1]) / 2 : 0; };
 function tile(p) {
-  const i = info(p), on = favs().includes(p.id), st = styleOf(p);
+  const i = info(p), on = favs().includes(p.id), st = styleOf(p), ph = p.imageUrl ? postH(i.size) : 0;
   thumbStyle[st.key || "_"] = st;
-  const pic = p.imageUrl ? `<img loading="lazy" src="${esc(tileImg(p.imageUrl))}" alt="">` : `<canvas data-t="${esc(i.title)}" data-v="${i.video ? 1 : 0}" data-s="${esc(st.key || "_")}" role="img" aria-label="${t("preview")} ${esc(i.title)}"></canvas>`;
+  const pic = p.imageUrl ? `<img loading="lazy" src="${esc(tileImg(p.imageUrl, 540, ph || 960))}" alt="">` : `<canvas data-t="${esc(i.title)}" data-v="${i.video ? 1 : 0}" data-s="${esc(st.key || "_")}" role="img" aria-label="${t("preview")} ${esc(i.title)}"></canvas>`;
   return `<article class="tile">
-    <div class="media"><a class="pic" href="${i.href}" tabindex="-1" aria-hidden="true">${pic}${i.video ? `<span class="badge mov">▶ ${t("video")}</span>` : ""}</a>
+    <div class="media"><a class="pic${ph ? " post" : ""}"${ph ? ` style="--bg:url(&quot;${esc(tileImg(p.imageUrl, 54, Math.round(ph / 10)))}&quot;)"` : ""} href="${i.href}" tabindex="-1" aria-hidden="true">${pic}${i.video ? `<span class="badge mov">▶ ${t("video")}</span>` : ""}</a>
     <span class="price${i.free ? " free" : ""}">${esc(i.price)}</span>
     <button class="fav" type="button" data-fav="${esc(p.id)}" aria-pressed="${on}" aria-label="${on ? t("favDel") : t("favAdd")}">${on ? "♥" : "♡"}</button></div>
     <div class="meta"><p class="name"><a href="${i.href}">${esc(i.title)}</a></p>
