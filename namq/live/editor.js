@@ -180,7 +180,7 @@ $("fields").addEventListener("focusin",ev=>{const id=ev.target.dataset&&ev.targe
 $("fields").addEventListener("click",ev=>{const b=ev.target.closest("[data-act]");if(!b||b.tagName==="INPUT"||b.tagName==="TEXTAREA"||b.tagName==="SELECT"||b.tagName==="OPTION")return;const id=b.dataset.id,e=el(id),a=b.dataset.act,v=b.dataset.v;
   if(a==="fmt"){sel=id;S.fmtOpen=S.fmtOpen===id?null:id;build();paint();return}
   snap();
-  if(a==="font"){e.font=v;document.fonts.load(`${e.size}px "${v}"`,e.text||e.a+e.b).then(paint)}
+  if(a==="font"){e.font=v;document.fonts.load(`${e.weight||400} ${e.size}px "${v}"`,e.text||e.a+e.b).then(paint)}
   else if(a==="color")e.color=v;else if(a==="align")e.align=v;
   else if(a==="reset"){const b0=e.base;for(const k of ["font","size","color","align","x","y","gap","rise"])if(k in b0)e[k]=b0[k];if(b0.frame){e.frame=clone(b0.frame);e.fs=1}}
   else if(a==="fmode")e.dragFrame=v==="1";
@@ -272,10 +272,10 @@ async function setMode(m){mode=m;T=tplFor(m);playing=false;vid.pause();$("play")
   $("mStatic").setAttribute("aria-pressed",m==="static");$("mVideo").setAttribute("aria-pressed",m==="video");
   S=null;try{const d=JSON.parse(localStorage.getItem(DKEY())||"null");if(d&&d.templateId===T.id)S=d}catch(e){}
   if(!S)S=newProject(m);S.fmtOpen=null;build();
-  await Promise.all(FONTS.map(f=>document.fonts.load(`40px "${f}"`,"نمق ٢٥ abc").catch(()=>0)));
+  await Promise.all(FONTS.map(f=>document.fonts.load(`40px "${f}"`,"نمق ٢٥ abc").catch(()=>0)).concat(S.elements.filter(e=>e.font).map(e=>document.fonts.load(`${e.weight||400} 40px "${e.font}"`,"نمق ٢٥ abc").catch(()=>0))));
   if(m==="video"){tpl().duration=vid.duration||tpl().duration;await seek(tpl().refT)}paint()}
 $("mStatic").onclick=()=>setMode("static");$("mVideo").onclick=()=>setMode("video");
-addEventListener("resize",paint);
+addEventListener("resize",paint);document.fonts.addEventListener("loadingdone",()=>{if(S&&T)paint()});
 vid.addEventListener("loadedmetadata",()=>{if(T&&T.kind==="video")T.duration=vid.duration});
 /* واجهة للاختبار الآلي وخادم التصدير */
 const b64=async b=>{const u=new Uint8Array(await b.arrayBuffer());let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
