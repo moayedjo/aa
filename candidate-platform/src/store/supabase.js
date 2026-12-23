@@ -38,10 +38,22 @@ export function create(url, key) {
       if (old.length) await db.storage.from('photos').remove(old);
       return path;
     },
+    // نسخة عامة من الصورة لصفحة المرشح فقط، والأصل يبقى خاصاً
+    async publishPhoto(blob) {
+      const id = await uid(), path = `${id}/${crypto.randomUUID()}.webp`;
+      const old = (await must(db.storage.from('pages').list(id))).map(f => `${id}/${f.name}`);
+      await must(db.storage.from('pages').upload(path, blob, { contentType: blob.type }));
+      if (old.length) await db.storage.from('pages').remove(old);
+      return path;
+    },
+    async removePagePhoto() { const id = await uid(), l = await must(db.storage.from('pages').list(id)); if (l.length) await must(db.storage.from('pages').remove(l.map(f => `${id}/${f.name}`))); },
+    async publicPage(p_slug) { const p = await must(db.rpc('public_page', { p_slug })); return p && { ...p, photo: p.page_photo && db.storage.from('pages').getPublicUrl(p.page_photo).data.publicUrl }; },
+    blockPage: (p_campaign, p_blocked) => must(db.rpc('block_page', { p_campaign, p_blocked })),
     async photoUrl(path) { return path ? (await must(db.storage.from('photos').createSignedUrl(path, 86400))).signedUrl : null; },
     async deleteCampaign() {
       const id = await uid(), files = await must(db.storage.from('photos').list(id));
       if (files.length) await must(db.storage.from('photos').remove(files.map(f => `${id}/${f.name}`)));
+      await this.removePagePhoto();
       await must(db.from('campaigns').delete().eq('owner', id));
     },
     async payment() {

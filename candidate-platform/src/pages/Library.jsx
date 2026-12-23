@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { zipSync } from 'fflate';
 import { DATES, TOPICS } from '../content.js';
 import { render, toBlob } from '../engine.js';
-import { Design, drawArgs, Field, pick, useAction, useApp } from '../ui.jsx';
+import { Design, drawArgs, Field, pick, save, shareImage, useAction, useApp } from '../ui.jsx';
 
-const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); };
 const kind = story => story ? 'ستوري' : 'بوست';
 
 export default function Library({ c, set, photo, ts }) {
@@ -15,8 +14,7 @@ export default function Library({ c, set, photo, ts }) {
   const file = async (t, story) => { const cv = document.createElement('canvas'); await render(cv, tpl(t, story), drawArgs(c, t, photo)); return toBlob(cv); };
   const name = (t, story) => `${t.name} - ${kind(story)}.png`;
   const share = (t, story) => act(async () => {
-    const f = new File([await file(t, story)], name(t, story), { type: 'image/png' });
-    if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (e) { if (e.name !== 'AbortError') throw e; } } else { save(f, f.name); tell('نزّلنا التصميم. افتح واتساب وأرفقه من جهازك.'); }
+    if (await shareImage(await file(t, story), name(t, story))) tell('نزّلنا التصميم. افتح واتساب وأرفقه من جهازك.');
   });
   const all = () => act(async () => {
     const out = {}; let n = 0;

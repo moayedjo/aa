@@ -75,7 +75,7 @@ function star(c, x, y, r) {
 }
 
 // العلم مرسوم مرة واحدة بألوانه ونسبه؛ لا يمكن للمرشح تغيير ألوانه أو مطّه.
-function drawFlag(c, s) {
+export function drawFlag(c, s) {
   const { x, y, w, h } = s, rib = s.style === 'ribbon', A = rib ? h * .2 : s.style === 'flat' ? 0 : h * .05;
   const ph = rib ? .5 : 0, k = rib ? 6.2832 : 7.5, t = (h - 2 * A) / 3, Y = u => y + A + A * Math.sin(u * k + ph), TW = rib ? w * .305 : w * .5;
   const band = (a, b, fill) => {
@@ -111,11 +111,14 @@ function isOpaque(img) {
 
 function drawPhoto(c, s, img, fit) {
   const f = fit || {};
-  const frame = s.fit === 'circle' || s.fit === 'round' ? s.fit : isOpaque(img) ? 'round' : null;
+  const frame = ['circle', 'round', 'cover'].includes(s.fit) ? s.fit : isOpaque(img) ? 'round' : null;
   const r = (frame ? Math.max : Math.min)(s.w / img.width, s.h / img.height) * (f.s || 1), w = img.width * r, h = img.height * r;
   c.save();
-  if (frame) { c.beginPath(); frame === 'circle' ? c.ellipse(s.x + s.w / 2, s.y + s.h / 2, s.w / 2, s.h / 2, 0, 0, 7) : c.roundRect(s.x, s.y, s.w, s.h, 40); c.clip(); }
-  c.drawImage(img, s.x + (s.w - w) / 2 + (f.x || 0) * s.w, (frame ? s.y : s.y + s.h - h) + (f.y || 0) * s.h, w, h);
+  if (frame) { c.beginPath(); frame === 'circle' ? c.ellipse(s.x + s.w / 2, s.y + s.h / 2, s.w / 2, s.h / 2, 0, 0, 7) : c.roundRect(s.x, s.y, s.w, s.h, frame === 'cover' ? 0 : 40); c.clip(); }
+  let dx = (f.x || 0) * s.w, dy = (f.y || 0) * s.h;
+  // الصورة داخل إطار لا تترك فراغاً عند تحريكها
+  if (frame && w >= s.w && h >= s.h) { const m = (w - s.w) / 2; dx = Math.max(-m, Math.min(m, dx)); dy = Math.max(s.h - h, Math.min(0, dy)); }
+  c.drawImage(img, s.x + (s.w - w) / 2 + dx, (frame ? s.y : s.y + s.h - h) + dy, w, h);
   c.restore();
 }
 

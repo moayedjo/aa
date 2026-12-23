@@ -5,6 +5,7 @@ export const store = isDemo ? (await import('./demo.js')).default : (await impor
 
 const MESSAGES = {
   identity_locked: 'الاسم والبلدية ونوع الترشح مثبتة بعد إرسال الدفع. تواصل معنا لتعديلها.',
+  campaigns_slug_key: 'هذا الرابط مستخدم. اختر اسماً ثاني.', campaigns_slug_check: 'الرابط أحرف إنجليزية صغيرة وأرقام وشرطة، من 3 إلى 40.', campaigns_contact_check: 'رقم التواصل أرقام فقط، مع + بالبداية إن أردت.',
   incomplete: 'بيانات الحملة غير مكتملة.', already_submitted: 'وصلنا طلب الدفع من قبل، وهو قيد المراجعة.', no_campaign: 'احفظ بيانات حملتك أولاً.',
   reference_once: 'رقم الحوالة هذا مستخدم لمرشح آخر.', not_pending: 'تمت مراجعة هذا الطلب من قبل.', forbidden: 'هذه الصفحة للإدارة فقط.',
   'Invalid login credentials': 'البريد أو كلمة المرور غير صحيحة.', 'Email not confirmed': 'افتح رسالة التأكيد في بريدك أولاً.',

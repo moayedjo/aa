@@ -26,6 +26,10 @@ export default {
   },
   uploadPhoto: dataUrl,
   photoUrl: async p => p,
+  publishPhoto: dataUrl,
+  removePagePhoto: async () => {},
+  async publicPage(slug) { const c = await get('campaign'); return c?.slug === slug && c.page_on && !c.page_blocked && c.status === 'active' ? { ...c, photo: c.page_photo } : null; },
+  async blockPage(id, page_blocked) { await admin(); await set('campaign', { ...await get('campaign'), page_blocked }); },
   async deleteCampaign() { await set('campaign', null); await set('payments', []); },
   payment: async () => (await get('payments', [])).at(-1) || null,
   async submitPayment(reference) {

@@ -47,7 +47,22 @@ select fails($$select public.review_payment((select id from public.payments), tr
 select set_config('request.uid','00000000-0000-0000-0000-00000000000a',false);
 select eq((select count(*) from public.campaigns where status='active'), 1, 'لم يُفعّل');
 select eq((select count(*) from storage.objects where bucket_id='tpl-full'), 1, 'المشترك لا يقرأ القوالب');
-update public.campaigns set color='#0C4A9E';
+update public.campaigns set color='#0C4A9E', slug='samer', page_on=true, page_topics='{why}', texts='{"why":{"body":"نص"},"meet":{"body":"سر"}}', page_photo=auth.uid()::text||'/p.webp';
+select fails($$update public.campaigns set page_photo='00000000-0000-0000-0000-00000000000b/p.webp'$$, 'check constraint');
+select fails($$update public.campaigns set page_blocked=false$$, 'permission denied');
+select fails($$select public.block_page((select id from public.campaigns), true)$$, 'forbidden');
+insert into storage.objects values ('pages', auth.uid()::text||'/p.webp');
+reset role; set role anon;
+select eq((select count(*) from (select public.public_page('samer') j) x where j->>'name'='أ' and j->'texts' ? 'why' and not j->'texts' ? 'meet' and not j ? 'owner'), 1, 'الصفحة العامة غلط');
+reset role; set role authenticated;
+select set_config('request.uid','00000000-0000-0000-0000-0000000000ad',false);
+select public.block_page((select id from public.campaigns where slug='samer'), true);
+select eq((select count(*) from (select public.public_page('samer') j) x where j is not null), 0, 'صفحة موقوفة ما زالت ظاهرة');
+select set_config('request.uid','00000000-0000-0000-0000-00000000000b',false);
+select fails($$insert into storage.objects values ('pages', auth.uid()::text||'/p.webp')$$, 'row-level security');
+update public.campaigns set slug='other', page_on=true;
+select eq((select count(*) from (select public.public_page('other') j) x where j is not null), 0, 'صفحة بدون اشتراك ظاهرة');
+select set_config('request.uid','00000000-0000-0000-0000-00000000000a',false);
 select fails($$update public.campaigns set name='غيره'$$, 'identity_locked');
 
 select set_config('request.uid','00000000-0000-0000-0000-00000000000b',false);

@@ -46,3 +46,12 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--mut);font
 .pay{font:800 24px/1.5 "Alexandria Variable",sans-serif}.toast{position:fixed;inset-inline:16px;bottom:16px;margin-inline:auto;max-width:480px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;z-index:20}
 .adm{display:grid;gap:16px}.order{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:16px}
 .tag{font-size:14px;font-weight:700;padding:2px 10px;border-radius:6px;background:var(--sub)}.tag.active,.tag.approved{background:#d8efe2;color:var(--ok)}.tag.pending{background:#ffe9a8;color:#3a2c00}.tag.rejected{background:#fbdcd6;color:var(--bad)}
+.url{overflow-wrap:anywhere;text-align:end;display:block}
+.cand{background:var(--c);color:#fff;overflow:clip;position:relative}.cand>.in{display:grid;gap:20px;padding-top:clamp(28px,5vw,60px)}
+.cand .stack{padding-bottom:clamp(8px,3vw,60px)}.cand h1{font:400 clamp(52px,10vw,112px)/1.25 "Lalezar","Alexandria Variable",sans-serif}.cand h1 span{display:block;font:700 clamp(20px,2.6vw,28px)/1.6 "Alexandria Variable",sans-serif}
+.cand .slogan{font-size:clamp(19px,2.2vw,24px);font-weight:500;max-width:30ch}.cand img{display:block;width:min(100%,420px);max-height:560px;object-fit:contain;object-position:bottom;margin-inline:auto;align-self:end}
+.cand .line{background:transparent;color:#fff;border-color:#fff}.cand :focus-visible{outline-color:#fff}
+.ribbon{background:none;position:relative;margin-top:-46px;height:clamp(64px,9.4vw,150px)}
+.prog{display:grid;gap:28px}.prog article{border-top:5px solid var(--c);padding-top:14px}.prog h2{color:var(--c);font-size:26px}
+@media(min-width:760px){.cand>.in{grid-template-columns:1.2fr 1fr}.cand .stack{align-self:center}.prog{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.tabs{gap:0}.tabs button{padding-inline:9px}}

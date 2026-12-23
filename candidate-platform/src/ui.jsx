@@ -50,10 +50,22 @@ export function Design({ t, c, topic, photoUrl, watermark, width = 720, onSmall,
   return t ? <canvas ref={ref} width={width} height={Math.round(width * t.H / 1080)} role="img" aria-label={label || `تصميم ${topic?.name || ''}`} data-flag={flagFor(t, c.flag) ? '1' : '0'} /> : null;
 }
 
+export const Demo = () => useApp().demo ? <div className="demo"><div className="in">وضع تجريبي: بياناتك محفوظة في هذا المتصفح فقط، ولا يوجد دفع حقيقي.</div></div> : null;
+export const Legal = () => <nav className="row"><a href="#/terms">شروط الاستخدام</a><a href="#/privacy">الخصوصية</a></nav>;
+
+/** تنزيل ملف */
+export const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); };
+/** مشاركة صورة من قائمة الهاتف، وإن لم تتوفر تُنزّل. يرجع true إذا نزّلها. */
+export async function shareImage(blob, name) {
+  const f = new File([blob], name, { type: 'image/png' });
+  if (!navigator.canShare?.({ files: [f] })) { save(f, name); return true; }
+  try { await navigator.share({ files: [f] }); } catch (e) { if (e.name !== 'AbortError') throw e; }
+}
+
 export function Top({ children }) {
-  const { user, signOut, demo } = useApp();
+  const { user, signOut } = useApp();
   return <>
-    {demo && <div className="demo"><div className="in">وضع تجريبي: بياناتك محفوظة في هذا المتصفح فقط، ولا يوجد دفع حقيقي.</div></div>}
+    <Demo />
     <header className="top"><div className="in"><a className="logo" href="#/">منصة المرشح</a><nav className="row">{children}
       {user ? <>{user.admin ? <a className="btn" href="#/admin">الإدارة</a> : <a className="btn" href="#/campaign">حملتي</a>}<button className="btn" onClick={signOut}>خروج</button></> : <a className="btn" href="#/login">دخول</a>}
     </nav></div></header></>;

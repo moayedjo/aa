@@ -29,7 +29,7 @@ function Orders() {
       <p>{ROLES[c.role]?.label}، {c.municipality}<br />الحوالة <bdi>{p.reference}</bdi>، <bdi>{Number(p.amount)}</bdi> دينار، {new Date(p.created_at).toLocaleString('ar-JO-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' })}</p>
       {p.status === 'pending' ? <><p className="note">قبل القبول: وصول المبلغ فعلاً، وأن الصورة والاسم لنفس الشخص، وعدم وجود صور ملكية أو شعار رسمي بالصورة.</p>
         <Field label="ملاحظة للمرشح (عند الرفض)" maxLength={300} value={note[p.id] || ''} onChange={e => setNote({ ...note, [p.id]: e.target.value })} />
-        <div className="row"><button className="btn pri" disabled={busy} onClick={() => review(p, true)}>اقبل وفعّل</button><button className="btn danger" disabled={busy} onClick={() => review(p, false)}>ارفض</button></div></> : p.note && <p className="note">{p.note}</p>}
+        <div className="row"><button className="btn pri" disabled={busy} onClick={() => review(p, true)}>اقبل وفعّل</button><button className="btn danger" disabled={busy} onClick={() => review(p, false)}>ارفض</button></div></> : c.page_on && p.status === 'approved' ? <div className="row"><a className="btn" href={'#/c/' + c.slug}>افتح صفحته</a><button className="btn danger" disabled={busy} onClick={() => act(async () => { await store.blockPage(c.id, !c.page_blocked); await load(); })}>{c.page_blocked ? 'رجّع الصفحة' : 'أوقف الصفحة'}</button></div> : p.note && <p className="note">{p.note}</p>}
     </div></article>; })}</div>;
 }
 

@@ -27,3 +27,7 @@ test('استيراد ملف القالب', () => {
   assert.throws(() => importTemplate({ ...file, template: { ...file.template, bg: 'https://x.y/a.png' } }));
   assert.throws(() => importTemplate({ ...file, template: { ...file.template, slots: {} } }));
 });
+test('نصوص إطار المؤيد كلها داخل الدائرة', async () => {
+  const { FRAME } = await import('../src/frame.js');
+  for (const [k, s] of Object.entries(FRAME.slots)) if (k !== 'photo') { const x = s.w / 2, y = Math.abs(s.y + s.h / 2 - 540); assert.ok(Math.hypot(x, y) <= 541, k); }
+});

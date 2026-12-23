@@ -1,11 +1,11 @@
 // القوالب المدمجة: 3 عائلات، لكل واحدة صورة كبيرة (hero) ورسالة (message)، بوست وستوري.
-const svg = (H, body) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${H}" viewBox="0 0 1080 ${H}">${body}</svg>`);
+export const svg = (H, body) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${H}" viewBox="0 0 1080 ${H}">${body}</svg>`);
 const rect = (y, h, fill, extra = '') => `<rect x="0" y="${y}" width="1080" height="${h}" fill="${fill}" ${extra}/>`;
-const T = (x, y, w, h, size, color, o = {}) => ({ x, y, w, h, size, color, font: 'IBM Plex Sans Arabic', align: 'center', lines: 1, ...o });
+export const T = (x, y, w, h, size, color, o = {}) => ({ x, y, w, h, size, color, font: 'IBM Plex Sans Arabic', align: 'center', lines: 1, ...o });
 const right = { align: 'right' }, INK = '#14181F';
 
-const curve = base => { let p = ''; for (let x = 0; x <= 1080; x += 12) p += `${x},${(base + 46 * Math.sin(x / 1080 * 6.2832 + .5)).toFixed(1)} `; return p; };
-const ribbonAt = base => ({ x: 0, y: base - 192, w: 1080, h: 230, style: 'ribbon' });
+export const curve = (base, amp = 46) => { let p = ''; for (let x = 0; x <= 1080; x += 12) p += `${x},${(base + amp * Math.sin(x / 1080 * 6.2832 + .5)).toFixed(1)} `; return p; };
+export const ribbonAt = base => ({ x: 0, y: base - 192, w: 1080, h: 230, style: 'ribbon' });
 const make = (family, familyName, layout, H, layers, slots, flags) => ({ id: `${family}-${layout}-${H === 1350 ? 'post' : 'story'}`, family, familyName, layout, H, layers, slots, flags, builtin: true });
 
 function wave(H) {

@@ -6,6 +6,7 @@ import { store } from '../store/index.js';
 import { allTemplates, ColorPick, Design, familiesOf, Field, FlagPick, Options, pick, Top, useAction, useApp } from '../ui.jsx';
 import { DRAFT } from './Landing.jsx';
 import Library from './Library.jsx';
+import PageTab from './PageTab.jsx';
 
 const STATUS = { draft: 'لم تُرسل بعد', pending: 'الدفع قيد المراجعة', active: 'مفعّلة', rejected: 'الدفع مرفوض' };
 const AR = { title: 'اللقب', name: 'الاسم', role: 'نوع الترشح', mun: 'البلدية', slogan: 'الشعار', headline: 'العنوان', body: 'النص', num: 'الرقم', list: 'القائمة', kunya: 'الكنية' };
@@ -41,13 +42,13 @@ export default function Campaign() {
   if (!c) return <><Top /><p className="in sec" role="status">جارٍ التحميل…</p></>;
   const locked = ['active', 'pending'].includes(c.status), active = c.status === 'active';
   const cur = { ...c, family: ts.some(t => t.family === c.family) ? c.family : ts[0]?.family };
-  const tabs = [['data', 'البيانات'], ['photo', 'الصورة'], ['look', 'الشكل'], active ? ['designs', 'التصاميم'] : ['pay', 'الدفع']];
+  const tabs = [['data', 'البيانات'], ['photo', 'الصورة'], ['look', 'الشكل'], ...(active ? [['designs', 'التصاميم'], ['page', 'صفحتي']] : [['pay', 'الدفع']])];
   const next = tabs[tabs.findIndex(t => t[0] === tab) + 1];
   const props = { c: cur, set, photo, setPhoto, ts, locked, pay, setPay, setC, flush };
   return <><Top /><main className="in sec" style={{ paddingTop: 24 }}>
     <div className="row" style={{ justifyContent: 'space-between', marginBottom: 10 }}><h1 style={{ fontSize: 28 }}>{c.name || 'حملتي'}</h1><span className="row"><span className="note" role="status">{saved}</span><span className={'tag ' + c.status}>{STATUS[c.status]}</span></span></div>
     <div className="tabs" role="tablist">{tabs.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
-    {tab === 'designs' && active ? <Library {...props} /> : <div className="work">
+    {tab === 'designs' && active ? <Library {...props} /> : tab === 'page' && active ? <PageTab {...props} /> : <div className="work">
       <div className="stack">
         {tab === 'data' && <Data {...props} />}{tab === 'photo' && <Photo {...props} />}{tab === 'look' && <Look {...props} />}{tab === 'pay' && <Pay {...props} goTab={setTab} />}
         {next && <div className="row"><button className="btn pri" onClick={() => { flush(); setTab(next[0]); scrollTo(0, 0); }}>التالي: {next[1]}</button></div>}
@@ -78,7 +79,7 @@ function Data({ c, set, locked }) {
 
 function Photo({ c, set, photo, setPhoto }) {
   const [busy, act] = useAction(), [orig, setOrig] = useState(null), fit = c.photo_fit || EMPTY.photo_fit;
-  const use = async blob => { const p = await store.uploadPhoto(blob); setPhoto(await store.photoUrl(p)); set({ photo: p, photo_fit: { s: 1, x: 0, y: 0 } }); };
+  const use = async blob => { const p = await store.uploadPhoto(blob); setPhoto(await store.photoUrl(p)); set({ photo: p, photo_fit: { s: 1, x: 0, y: 0 }, ...(c.page_on ? { page_photo: await store.publishPhoto(await raster(URL.createObjectURL(blob), 1000, 'image/webp', .88)) } : {}) }); };
   const upload = file => act(async () => {
     if (!/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error('الصورة لازم تكون PNG أو JPG أو WebP.');
     if (file.size > 25e6) throw new Error('الصورة أكبر من 25 ميغابايت. جرّب صورة أصغر.');

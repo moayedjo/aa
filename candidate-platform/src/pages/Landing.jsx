@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { BRAND, DATES, EMPTY, ROLES, TOPICS } from '../content.js';
-import { allTemplates, ColorPick, Design, familiesOf, Field, FlagPick, Options, pick, Top, useApp } from '../ui.jsx';
+import { allTemplates, ColorPick, Design, familiesOf, Field, FlagPick, Options, Legal, pick, Top, useApp } from '../ui.jsx';
 
 export const DRAFT = 'candidate-draft';
 const SAMPLE = { ...EMPTY, name: 'رامي الحداد', title: 'المهندس', municipality: 'بلدية السهل' };
@@ -44,11 +44,11 @@ export default function Landing() {
         <li><h3>نزّل وانشر</h3><p>عدّل النصوص، ونزّل التصاميم، وشاركها على واتساب.</p></li></ol></section>
       <section className="price"><div className="in sec">
         <div>باقة واحدة<b><bdi>{Number(settings.price)}</bdi> دينار</b>لمرشح واحد، حتى نهاية الانتخابات</div>
-        <ul><li>10 مواضيع، كل موضوع بوست وستوري</li><li>كل القوالب والألوان، وتغييرها متى ما بدك</li><li>تعديل النصوص بدون حد</li><li>معاينة كاملة قبل الدفع</li></ul>
+        <ul><li>10 مواضيع، كل موضوع بوست وستوري</li><li>كل القوالب والألوان، وتغييرها متى ما بدك</li><li>تعديل النصوص بدون حد</li><li>صفحة عامة برابط خاص، وإطار صور لمؤيديك</li><li>معاينة كاملة قبل الدفع</li></ul>
       </div></section>
       <section className="in sec"><h2>مواعيد انتخابات 2027</h2><ol className="steps"><li><h3>{DATES.nominate}</h3><p>تقديم طلبات الترشح</p></li><li><h3>6 آذار 2027</h3><p>بداية الدعاية الانتخابية</p></li><li><h3>{DATES.vote}</h3><p>يوم الاقتراع</p></li></ol>
         <p className="note" style={{ marginTop: 16 }}>تأكد من التعليمات النهائية للهيئة المستقلة للانتخاب قبل النشر.</p></section>
     </main>
-    <footer><div className="in stack"><p>{BRAND} خدمة تصميم مستقلة، غير تابعة للهيئة المستقلة للانتخاب ولا لأي جهة رسمية، ولا تدعم مرشحاً ضد آخر.</p><p>لا نستخدم الصور الملكية ولا شعار الدولة الرسمي في التصاميم.</p></div></footer>
+    <footer><div className="in stack"><p>{BRAND} خدمة تصميم مستقلة، غير تابعة للهيئة المستقلة للانتخاب ولا لأي جهة رسمية، ولا تدعم مرشحاً ضد آخر.</p><p>لا نستخدم الصور الملكية ولا شعار الدولة الرسمي في التصاميم.</p><Legal /></div></footer>
   </>;
 }

@@ -34,6 +34,7 @@ export const TOPICS = [
 export const EMPTY = {
   name: '', title: '', kunya: '', gender: 'm', role: 'mayor', municipality: '', slogan: '', list_name: '', number: '',
   family: 'wave', color: '#B3121F', flag: 'ribbon', photo: null, photo_fit: { s: 1, x: 0, y: 0 }, texts: {}, declared: false, status: 'draft',
+  slug: null, page_on: false, contact: '', page_topics: [], page_photo: null,
 };
 
 export const fieldsFor = (c, topic) => {
